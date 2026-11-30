@@ -8,6 +8,25 @@ from .index import Hit, client
 
 CHAT_MODEL = "gpt-4.1-mini"
 
+REFUSAL = "I don't have information about that in the provided text."
+
+SYSTEM_PROMPT = f"""You answer questions using only the context the user provides.
+
+Rules:
+- Use only the context. Do not use outside knowledge.
+- If the context does not contain the answer, reply exactly: "{REFUSAL}"
+- After each fact, cite the chunk it came from, like [chunk 3].
+- Keep the answer brief."""
+
+USER_TEMPLATE = """Context:
+{context}
+
+Question: {question}
+
+Answer using only the context above."""
+
+NO_CONTEXT = "(no relevant context was found)"
+
 
 def build_messages(question: str, hits: list[Hit]) -> list[dict]:
     """Assemble the messages list sent to the chat model.
@@ -31,7 +50,18 @@ def build_messages(question: str, hits: list[Hit]) -> list[dict]:
     Hint: Session 2's RAG_SYSTEM_TEMPLATE is a good starting point, and a
     better one once you have read Step 3's failures and edited it.
     """
-    raise NotImplementedError("Write build_messages() in retrieval_app/answer.py")
+    if hits:
+        # Each chunk carries the same label the CLI prints under "Sources",
+        # so a citation in the answer can be matched to a chunk by eye.
+        context = "\n\n".join(f"[chunk {hit.chunk_id}]\n{hit.text.strip()}" for hit in hits)
+    else:
+        context = NO_CONTEXT
+
+    user_prompt = USER_TEMPLATE.format(context=context, question=question)
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_prompt},
+    ]
 
 
 def answer(question: str, hits: list[Hit]) -> str:
@@ -41,4 +71,11 @@ def answer(question: str, hits: list[Hit]) -> str:
     then dig out `.choices[0].message.content`. Look up what `temperature`
     does to your results when you run the same question twice.
     """
-    raise NotImplementedError("Write answer() in retrieval_app/answer.py")
+    response = client().chat.completions.create(
+        model=CHAT_MODEL,
+        messages=build_messages(question, hits),
+        # 0 keeps the same question giving the same answer between runs, which
+        # is what makes a before/after comparison mean anything.
+        temperature=0,
+    )
+    return (response.choices[0].message.content or "").strip()

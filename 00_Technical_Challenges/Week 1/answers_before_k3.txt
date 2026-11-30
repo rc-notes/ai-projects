@@ -1,0 +1,127 @@
+Raw program output, k = 3. Run on Nov 30, 2026. One block per question, in the order of questions.txt.
+
+===== Question 1 =====
+Q: How many minutes of aerobic activity should adults get each week?
+
+Adults should aim for at least 150 minutes of moderate-intensity aerobic activity per week [chunk 0].
+
+Sources:
+  [chunk 3] repeat 10 times. Chapter 3: Building a Workout Routine Start... (score 0.408)
+  [chunk 0] The Personal Wellness Guide A Comprehensive Resource for Hea... (score 0.375)
+  [chunk 20] cklist: - 8 glasses of water - 5+ servings of fruits/vegetab... (score 0.330)
+
+===== Question 2 =====
+Q: How many grams of fiber should I eat per day?
+
+You should eat 25-35 grams of fiber daily to support digestive health [chunk 15].
+
+Sources:
+  [chunk 15] mental health, and nutrient absorption. Supporting digestive... (score 0.305)
+  [chunk 4] ls of Healthy Eating A balanced diet provides your body with... (score 0.284)
+  [chunk 5] l planning saves time, reduces stress, and helps maintain a ... (score 0.247)
+
+===== Question 3 =====
+Q: What is the full beginner weekly workout schedule, day by day?
+
+The beginner weekly workout schedule is:
+
+- Monday: 20-minute walk + 10 minutes stretching
+- Tuesday: 15 minutes bodyweight exercises (squats, push-ups, planks)
+- Wednesday: Rest or gentle yoga
+- Thursday: 20-minute walk + 10 minutes stretching
+- Friday: 15 minutes bodyweight exercises
+- Saturday: 30-minute recreational activity (swimming, cycling, hiking)
+- Sunday: Rest [chunk 3]
+
+Sources:
+  [chunk 3] repeat 10 times. Chapter 3: Building a Workout Routine Start... (score 0.596)
+  [chunk 2] chest while keeping the other foot flat. Hold for 15-30 seco... (score 0.365)
+  [chunk 0] The Personal Wellness Guide A Comprehensive Resource for Hea... (score 0.361)
+
+===== Question 4 =====
+Q: What should my morning routine and my evening routine look like?
+
+Your morning routine should include:
+- Waking at a consistent time
+- Drinking a glass of water immediately
+- 5-10 minutes of stretching or light movement
+- Eating a healthy breakfast
+- Brief mindfulness practice or journaling
+- Reviewing goals and priorities for the day
+
+Avoid checking your phone immediately, skipping breakfast, hitting snooze multiple times, rushing without preparation, and starting with negative news [chunk 12, 13].
+
+Your evening routine should include:
+- Setting a consistent bedtime
+- Dimming lights 1-2 hours before sleep
+- Putting away electronic devices
+- Light stretching or yoga
+- Taking a warm bath or shower
+- Reading a paper book
+- Journaling or gratitude practice
+- Relaxation exercises [chunk 13].
+
+Sources:
+  [chunk 12] ion Habits are behaviors that become automatic through repet... (score 0.528)
+  [chunk 13] ke at a consistent time - Drink a glass of water immediately... (score 0.508)
+  [chunk 3] repeat 10 times. Chapter 3: Building a Workout Routine Start... (score 0.417)
+
+===== Question 5 =====
+Q: What are the signs of dehydration, and what are common headache triggers?
+
+Signs of dehydration include dark yellow urine, fatigue and low energy, headaches, dry mouth and skin, and dizziness [chunk 6]. Common headache triggers are dehydration, stress and tension, poor sleep, skipped meals, eye strain, weather changes, and certain foods such as alcohol, processed meats, and aged cheese [chunk 14].
+
+Sources:
+  [chunk 14] 6: COMMON HEALTH CONCERNS Chapter 16: Managing Headaches Nat... (score 0.450)
+  [chunk 6] on is to drink 8 glasses (64 ounces) of water daily, though ... (score 0.433)
+  [chunk 13] ke at a consistent time - Drink a glass of water immediately... (score 0.402)
+
+===== Question 6 =====
+Q: What does the guide say about caffeine?
+
+The guide advises to avoid caffeine after 2 PM to help with sleep [chunk 8, chunk 19].
+
+Sources:
+  [chunk 8] Avoid caffeine after 2 PM - Exercise regularly, but not too ... (score 0.344)
+  [chunk 19] media feeds for positivity APPENDIX: QUICK REFERENCE GUIDES ... (score 0.276)
+  [chunk 9] Insomnia (CBT-I) - Relaxation techniques like progressive mu... (score 0.269)
+
+===== Question 7 =====
+Q: Where does the guide tell me to drink water or stay hydrated?
+
+The guide suggests drinking 8 glasses (64 ounces) of water daily, though individual needs vary. Tips for staying hydrated include starting your day with a glass of water, carrying a reusable water bottle, setting reminders on your phone, eating water-rich foods like cucumbers, watermelon, and oranges, and drinking a glass of water before each meal [chunk 6].
+
+Sources:
+  [chunk 6] on is to drink 8 glasses (64 ounces) of water daily, though ... (score 0.472)
+  [chunk 5] l planning saves time, reduces stress, and helps maintain a ... (score 0.409)
+  [chunk 20] cklist: - 8 glasses of water - 5+ servings of fruits/vegetab... (score 0.363)
+
+===== Question 8 =====
+Q: What dose of ibuprofen should I take for a migraine?
+
+I don't have information about the dose of ibuprofen for a migraine in the provided text.
+
+Sources:
+  [chunk 14] 6: COMMON HEALTH CONCERNS Chapter 16: Managing Headaches Nat... (score 0.196)
+  [chunk 8] Avoid caffeine after 2 PM - Exercise regularly, but not too ... (score 0.190)
+  [chunk 9] Insomnia (CBT-I) - Relaxation techniques like progressive mu... (score 0.181)
+
+===== Question 9 =====
+Q: How many hours of sleep do teenagers need?
+
+I don't have information about how many hours of sleep teenagers need in the provided text.
+
+Sources:
+  [chunk 6] on is to drink 8 glasses (64 ounces) of water daily, though ... (score 0.419)
+  [chunk 7] t. Sleep occurs in cycles of about 90 minutes, alternating b... (score 0.391)
+  [chunk 8] Avoid caffeine after 2 PM - Exercise regularly, but not too ... (score 0.332)
+
+===== Question 10 =====
+Q: What exercises help with knee pain?
+
+I don't have information about that in the provided text.
+
+Sources:
+  [chunk 1] Relief Lower back pain affects approximately 80% of adults a... (score 0.486)
+  [chunk 0] The Personal Wellness Guide A Comprehensive Resource for Hea... (score 0.414)
+  [chunk 2] chest while keeping the other foot flat. Hold for 15-30 seco... (score 0.373)

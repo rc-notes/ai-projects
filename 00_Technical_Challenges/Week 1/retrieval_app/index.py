@@ -5,12 +5,18 @@ plumbing is not the lesson. `embed_texts`, `cosine_similarity`, `build_index`
 and `search` are the lesson.
 """
 
+import sys
 from dataclasses import dataclass
 
 import numpy as np
 from openai import OpenAI
 
 EMBEDDING_MODEL = "text-embedding-3-small"
+
+# How many chunks a question retrieves when -k is not given. Raised from 3
+# after two of my ten test questions needed facts spread over more chunks than
+# 3 could reach. See DECISIONS.md.
+DEFAULT_K = 8
 
 _cached: OpenAI | None = None
 
@@ -61,7 +67,20 @@ def embed_texts(texts: list[str]) -> np.ndarray:
     result in np.array(). Print `response.usage` once — knowing what a corpus
     costs to embed is the number that decides architecture at scale.
     """
-    raise NotImplementedError("Write embed_texts() in retrieval_app/index.py")
+    if not texts:
+        return np.empty((0, 0))
+
+    response = client().embeddings.create(input=texts, model=EMBEDDING_MODEL)
+    print(
+        f"embedded {len(texts)} text(s): {response.usage.total_tokens:,} tokens",
+        file=sys.stderr,
+        flush=True,
+    )
+
+    # The API tags every vector with the position of its input. Sorting on it
+    # guarantees row i belongs to texts[i], which the citations depend on.
+    ordered = sorted(response.data, key=lambda item: item.index)
+    return np.array([item.embedding for item in ordered])
 
 
 def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
@@ -70,7 +89,11 @@ def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     Hint: the dot product, divided by the product of the two norms.
     NumPy has `np.dot` and `np.linalg.norm`.
     """
-    raise NotImplementedError("Write cosine_similarity() in retrieval_app/index.py")
+    denominator = np.linalg.norm(a) * np.linalg.norm(b)
+    if denominator == 0:
+        # A zero vector has no direction, so it is similar to nothing.
+        return 0.0
+    return float(np.dot(a, b) / denominator)
 
 
 def build_index(chunks: list[str]) -> np.ndarray:
@@ -87,10 +110,11 @@ def build_index(chunks: list[str]) -> np.ndarray:
     Hint: this is mostly a call to embed_texts(). Notice that it happens once
     per process, and that a fresh process has no memory of the last one.
     """
-    raise NotImplementedError("Write build_index() in retrieval_app/index.py")
+    # One API call for the whole corpus. Row order follows chunk order.
+    return embed_texts(chunks)
 
 
-def search(query: str, chunks: list[str], matrix: np.ndarray, k: int = 3) -> list[Hit]:
+def search(query: str, chunks: list[str], matrix: np.ndarray, k: int = DEFAULT_K) -> list[Hit]:
     """Find the k chunks most similar to the query.
 
     Args:
@@ -110,4 +134,17 @@ def search(query: str, chunks: list[str], matrix: np.ndarray, k: int = 3) -> lis
       - Read the signature again: it says "up to k". Nothing here forces you to
         return exactly k. That freedom is the whole of Step 4's threshold option.
     """
-    raise NotImplementedError("Write search() in retrieval_app/index.py")
+    if not chunks or k <= 0:
+        return []
+    if len(chunks) != len(matrix):
+        raise ValueError(f"{len(chunks)} chunks but {len(matrix)} vectors: the index is out of step")
+
+    # Same model as build_index(), because both go through embed_texts().
+    query_vector = embed_texts([query])[0]
+
+    hits = [
+        Hit(chunk_id=chunk_id, text=chunk, score=cosine_similarity(query_vector, row))
+        for chunk_id, (chunk, row) in enumerate(zip(chunks, matrix))
+    ]
+    hits.sort(key=lambda hit: hit.score, reverse=True)
+    return hits[:k]

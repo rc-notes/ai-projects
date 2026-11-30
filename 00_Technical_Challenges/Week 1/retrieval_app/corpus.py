@@ -1,9 +1,7 @@
 """Stage 1 and 2: load the source text, and split it into chunks.
 
-YOUR CODE GOES HERE. Both functions below raise NotImplementedError.
-You saw working versions of both in Session 2's `aimakerspace/text_utils.py`:
-read it, understand it, then write your own. Copying it verbatim is allowed;
-not being able to explain it is not.
+Both functions are my own versions of what Session 2's
+`aimakerspace/text_utils.py` does with its loader and splitter classes.
 
 Neither function knows or cares what your corpus is about. That is the point:
 swap the .txt in data/ and nothing in this file should need to change.
@@ -24,7 +22,7 @@ def load_corpus(path: Path) -> str:
     Hint: this is three lines. `open()`, or `Path.read_text()`. Mind the
     encoding: read it as utf-8, and your own corpus may need you to mean it.
     """
-    raise NotImplementedError("Write load_corpus() in retrieval_app/corpus.py")
+    return path.read_text(encoding="utf-8")
 
 
 def split_corpus(text: str, chunk_size: int = 1000, chunk_overlap: int = 200) -> list[str]:
@@ -47,4 +45,12 @@ def split_corpus(text: str, chunk_size: int = 1000, chunk_overlap: int = 200) ->
     Hint: a range() that steps by (chunk_size - chunk_overlap), slicing as it
     goes. Why does the step subtract the overlap rather than add it?
     """
-    raise NotImplementedError("Write split_corpus() in retrieval_app/corpus.py")
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+    if not 0 <= chunk_overlap < chunk_size:
+        raise ValueError("chunk_overlap must be at least 0 and smaller than chunk_size")
+
+    # Each chunk starts `step` characters after the previous one, so the last
+    # `chunk_overlap` characters of one chunk are the first of the next.
+    step = chunk_size - chunk_overlap
+    return [text[start : start + chunk_size] for start in range(0, len(text), step)]
