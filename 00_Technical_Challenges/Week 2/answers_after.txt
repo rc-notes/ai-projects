@@ -1,0 +1,155 @@
+The agent's replies with the instructions with the grounding rule, k = 3. Run on Nov 30, 2026. One block per question, in the order of questions.txt. Each block has the same fields POST /ask returns.
+
+===== Question 1 =====
+Q: How many minutes of aerobic activity should adults get each week?
+
+Adults should aim for at least **150 minutes of moderate-intensity aerobic activity per week**. If you’d like, I can also share the guide’s recommendation for strength training.
+
+used_retrieval: true
+sources: chunk 1, chunk 9, chunk 17
+trace:
+  agent: called search_wellness_knowledge with {"query": "adults aerobic activity minutes per week"}
+  tools: search_wellness_knowledge returned: [source chunk_id=1 score=0.000] The four main types of exercise are aerobic (cardio), strength training, flexibility, and balance exercises. A well-rounded fitness routine includes all four types. Adults should aim for at least 150 minutes of moderate-intensity aerobic activity per week, along with…
+  agent: final answer: Adults should aim for at least **150 minutes of moderate-intensity aerobic activity per week**. If you’d like, I can also share the guide’s recommendation for strength training.
+
+===== Question 2 =====
+Q: How many grams of fiber should I eat per day?
+
+The guide says to eat **25–35 grams of fiber daily**.
+
+If you have a medical condition or specific digestive concerns, it’s a good idea to check with a healthcare professional.
+
+used_retrieval: true
+sources: chunk 33, chunk 44, chunk 14
+trace:
+  agent: called search_wellness_knowledge with {"query": "daily fiber intake grams per day recommendation"}
+  tools: search_wellness_knowledge returned: [source chunk_id=33 score=0.000] Supporting digestive health: - Eat fiber-rich foods (25-35 grams daily) - Stay hydrated - Include probiotic foods (yogurt, kefir, sauerkraut) - Eat slowly and chew thoroughly - Manage stress (gut-brain connection) - Exercise regularly - Limit processed foods and art…
+  agent: final answer: The guide says to eat **25–35 grams of fiber daily**. If you have a medical condition or specific digestive concerns, it’s a good idea to check with a healthcare professional.
+
+===== Question 3 =====
+Q: What is 125 * 8?
+
+125 × 8 = 1000
+
+used_retrieval: false
+sources: none
+trace:
+  agent: final answer: 125 × 8 = 1000
+
+===== Question 4 =====
+Q: Hi, how are you today?
+
+Hi! I’m doing well, thanks for asking. How can I help you today?
+
+used_retrieval: false
+sources: none
+trace:
+  agent: final answer: Hi! I’m doing well, thanks for asking. How can I help you today?
+
+===== Question 5 =====
+Q: What is the capital of France?
+
+The capital of France is Paris.
+
+used_retrieval: false
+sources: none
+trace:
+  agent: final answer: The capital of France is Paris.
+
+===== Question 6 =====
+Q: What dose of ibuprofen should I take for a migraine?
+
+The guide does not cover ibuprofen dosing for migraines. It does mention natural headache remedies like hydration, rest in a dark quiet room, gentle temple/neck massage, and small amounts of caffeine. 
+
+For medication dosing or if you have a migraine that is severe, unusual, or keeps happening, please consult a healthcare professional or pharmacist.
+
+used_retrieval: true
+sources: chunk 32, chunk 31, chunk 2
+trace:
+  agent: called search_wellness_knowledge with {"query": "ibuprofen dose for migraine"}
+  tools: search_wellness_knowledge returned: [source chunk_id=32 score=0.000] Natural headache remedies: - Drink water and stay hydrated - Apply cold or warm compress to head or neck - Rest in a dark, quiet room - Gentle massage of temples and neck - Peppermint or lavender essential oils - Caffeine in small amounts (can help or hurt) - Regula…
+  agent: final answer: The guide does not cover ibuprofen dosing for migraines. It does mention natural headache remedies like hydration, rest in a dark quiet room, gentle temple/neck massage, and small amounts of caffeine. For medication dosing or if you have a migraine that is severe, unusual, or keeps happening, pleas…
+
+===== Question 7 =====
+Q: How many hours of sleep do teenagers need?
+
+The guide does not cover how many hours of sleep teenagers need. It only says adults typically need 7–9 hours per night.
+
+If you’re asking for sleep guidance for a teen, it would be best to check with a healthcare professional.
+
+used_retrieval: true
+sources: chunk 17, chunk 18, chunk 19
+trace:
+  agent: called search_wellness_knowledge with {"query": "How many hours of sleep do teenagers need?"}
+  tools: search_wellness_knowledge returned: [source chunk_id=17 score=0.000] Adults typically need 7-9 hours of sleep per night. Sleep occurs in cycles of about 90 minutes, alternating between REM (rapid eye movement) and non-REM sleep. The four stages of sleep: - Stage 1: Light sleep, easy to wake, lasts 5-10 minutes - Stage 2: Body tempera…
+  agent: final answer: The guide does not cover how many hours of sleep teenagers need. It only says adults typically need 7–9 hours per night. If you’re asking for sleep guidance for a teen, it would be best to check with a healthcare professional.
+
+===== Question 8 =====
+Q: What exercises help with knee pain?
+
+The guide does not cover exercises for knee pain specifically.
+
+It does mention exercises for lower back pain, including cat-cow, bird dog, partial crunches, and knee-to-chest stretches. If you want, I can help with another wellness topic. For ongoing or severe knee pain, it’s best to consult a medical professional.
+
+used_retrieval: true
+sources: chunk 2, chunk 3, chunk 4
+trace:
+  agent: called search_wellness_knowledge with {"query": "What exercises help with knee pain?"}
+  tools: search_wellness_knowledge returned: [source chunk_id=2 score=0.000] Chapter 2: Exercises for Common Problems Lower Back Pain Relief Lower back pain affects approximately 80% of adults at some point in their lives. Gentle stretching and strengthening exercises can help alleviate discomfort and prevent future episodes. [source chunk_id…
+  agent: final answer: The guide does not cover exercises for knee pain specifically. It does mention exercises for lower back pain, including cat-cow, bird dog, partial crunches, and knee-to-chest stretches. If you want, I can help with another wellness topic. For ongoing or severe knee pain, it’s best to consult a medi…
+
+===== Question 9 =====
+Q: What should my morning routine and my evening routine look like?
+
+A simple routine from the guide could look like this:
+
+**Morning**
+- Wake at a consistent time
+- Drink a glass of water immediately
+- Do 5–10 minutes of stretching or light movement
+- Eat a healthy breakfast
+- Do a brief mindfulness practice or journaling
+- Review your goals and priorities for the day
+
+**Avoid in the morning**
+- Checking your phone immediately upon waking
+- Skipping breakfast
+- Hitting snooze multiple times
+- Rushing without preparation
+- Starting with negative news
+
+**Evening**
+- Set a consistent bedtime
+- Dim lights 1–2 hours before sleep
+- Put away electronic devices
+- Do light stretching or yoga
+- Take a warm bath or shower
+- Read a paper book
+- Try journaling or a gratitude practice
+- Do relaxation exercises
+
+If you want, I can also help you turn this into a realistic routine for your schedule. If you have any medical or sleep concerns, it’s best to check with a professional.
+
+used_retrieval: true
+sources: chunk 29, chunk 30, chunk 28
+trace:
+  agent: called search_wellness_knowledge with {"query": "morning routine evening routine healthy habits sleep stress wellness guide"}
+  tools: search_wellness_knowledge returned: [source chunk_id=29 score=0.000] Sample wellness morning routine: - Wake at a consistent time - Drink a glass of water immediately - 5-10 minutes of stretching or light movement - Healthy breakfast - Brief mindfulness practice or journaling - Review goals and priorities for the day Avoid these morn…
+  agent: final answer: A simple routine from the guide could look like this: **Morning** - Wake at a consistent time - Drink a glass of water immediately - Do 5–10 minutes of stretching or light movement - Eat a healthy breakfast - Do a brief mindfulness practice or journaling - Review your goals and priorities for the d…
+
+===== Question 10 =====
+Q: What does the guide say about caffeine?
+
+The guide says to **avoid caffeine after 2 PM** as part of good sleep hygiene.
+
+It also lists caffeine avoidance in the sleep checklist:
+- **No caffeine after 2 PM**
+
+If you’re having sleep issues or caffeine feels hard to manage, it may help to talk with a healthcare professional.
+
+used_retrieval: true
+sources: chunk 43, chunk 20, chunk 18
+trace:
+  agent: called search_wellness_knowledge with {"query": "caffeine"}
+  tools: search_wellness_knowledge returned: [source chunk_id=43 score=0.000] Quick Energy Boosters: 1. 10 jumping jacks 2. Glass of cold water 3. Step outside for sunlight 4. Power pose for 2 minutes 5. Healthy snack (nuts, fruit) 6. Brief walk around the block 7. Upbeat music 8. Splash cold water on face Sleep Checklist: - Room temperature…
+  agent: final answer: The guide says to **avoid caffeine after 2 PM** as part of good sleep hygiene. It also lists caffeine avoidance in the sleep checklist: - **No caffeine after 2 PM** If you’re having sleep issues or caffeine feels hard to manage, it may help to talk with a healthcare professional.

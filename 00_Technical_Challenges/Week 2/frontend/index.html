@@ -3,62 +3,401 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agentic Wellness Search — starter</title>
+  <title>Wellness Guide Search</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    textarea { width: 100%; box-sizing: border-box; padding: .6rem; font: inherit; }
-    button { margin-top: .5rem; padding: .5rem 1rem; font: inherit; cursor: pointer; }
-    .banner { background: #fff3cd; color: #664d03; border: 1px solid #ffe69c; padding: .6rem .8rem; border-radius: 6px; font-size: .9rem; }
-    .answer { white-space: pre-wrap; margin-top: 1rem; padding: .8rem; border: 1px solid #8884; border-radius: 6px; }
-    .source { font-size: .85rem; color: #6a6a6a; border-left: 3px solid #8884; padding-left: .6rem; margin: .4rem 0; }
-    .tag { font-size: .75rem; padding: .1rem .4rem; border-radius: 4px; background: #8882; }
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f6f4;
+      --surface: #ffffff;
+      --text: #1b2420;
+      --muted: #56635c;
+      --line: #d5dbd6;
+      --accent: #1f6f54;
+      --accent-text: #ffffff;
+      --searched-bg: #dcefe6;
+      --searched-text: #134a37;
+      --direct-bg: #e6e8ee;
+      --direct-text: #343b4d;
+      --error-bg: #fbe4e1;
+      --error-text: #7c1d13;
+      --code-bg: #eef1ee;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141917;
+        --surface: #1d2421;
+        --text: #e8eeea;
+        --muted: #a3b0a9;
+        --line: #34403a;
+        --accent: #4fbf96;
+        --accent-text: #0c1c16;
+        --searched-bg: #1d3d31;
+        --searched-text: #bfe8d6;
+        --direct-bg: #2b3040;
+        --direct-text: #cdd3e4;
+        --error-bg: #46201c;
+        --error-text: #f6c9c3;
+        --code-bg: #262e2a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    .page { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    h1 { font-size: 1.5rem; margin: 0; }
+    .tagline { color: var(--muted); margin: .25rem 0 1.25rem; }
+    .status { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+    .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--muted); }
+    .dot.ready { background: #2e9e6b; }
+    .dot.down { background: #c9483a; }
+    a { color: var(--accent); }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .9rem;
+    }
+    label { font-size: .85rem; color: var(--muted); }
+    textarea {
+      width: 100%;
+      min-height: 4.5rem;
+      resize: vertical;
+      padding: .65rem .75rem;
+      margin-top: .3rem;
+      font: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    textarea:focus, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .7rem; }
+    .k-control { display: flex; align-items: center; gap: .5rem; }
+    .k-control input { accent-color: var(--accent); }
+    .k-control output { font-variant-numeric: tabular-nums; min-width: 1.2rem; color: var(--text); font-weight: 600; }
+    button.ask {
+      font: inherit;
+      font-weight: 600;
+      padding: .55rem 1.3rem;
+      color: var(--accent-text);
+      background: var(--accent);
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button.ask:disabled { opacity: .6; cursor: progress; }
+
+    .examples { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 1.5rem; }
+    .examples button {
+      font: inherit;
+      font-size: .85rem;
+      padding: .3rem .7rem;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .examples button:hover { border-color: var(--accent); }
+
+    .turn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .question { font-weight: 600; margin: 0 0 .6rem; overflow-wrap: anywhere; }
+    .badge {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .15rem .6rem;
+      border-radius: 999px;
+      margin-bottom: .6rem;
+    }
+    .badge.searched { background: var(--searched-bg); color: var(--searched-text); }
+    .badge.direct { background: var(--direct-bg); color: var(--direct-text); }
+    .meta { font-size: .8rem; color: var(--muted); margin-left: .5rem; }
+
+    .answer { overflow-wrap: anywhere; }
+    .answer p { margin: .5rem 0; }
+    .answer ul, .answer ol { margin: .4rem 0; padding-left: 1.3rem; }
+    .answer h3 { font-size: 1rem; margin: .9rem 0 .2rem; }
+
+    details { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .6rem; }
+    summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--muted); }
+    .source { margin: .6rem 0 0; padding-left: .7rem; border-left: 3px solid var(--accent); font-size: .9rem; }
+    .source .chunk { font-weight: 600; }
+    .source .preview { color: var(--muted); display: block; overflow-wrap: anywhere; }
+    .trace { list-style: none; margin: .6rem 0 0; padding: 0; font-size: .85rem; }
+    .trace li { display: flex; gap: .6rem; padding: .3rem 0; }
+    .trace .node {
+      flex: none;
+      width: 3.6rem;
+      text-align: center;
+      font-weight: 600;
+      background: var(--code-bg);
+      border-radius: 6px;
+      padding: .05rem 0;
+      align-self: flex-start;
+    }
+    .trace .detail { color: var(--muted); overflow-wrap: anywhere; }
+
+    .error { background: var(--error-bg); color: var(--error-text); border-radius: 8px; padding: .6rem .8rem; }
+    .thinking { color: var(--muted); font-style: italic; }
+    .empty { color: var(--muted); text-align: center; padding: 1.5rem 0; }
   </style>
 </head>
 <body>
-  <h1>Agentic Wellness Search</h1>
+  <div class="page">
+    <header>
+      <h1>Wellness Guide Search</h1>
+      <div class="status" aria-live="polite">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">checking the service…</span>
+      </div>
+    </header>
+    <p class="tagline">
+      Ask about exercise, food, sleep, stress or habits. The assistant decides whether to search the guide,
+      and shows you which passages it read. API docs are at <a href="/docs">/docs</a>.
+    </p>
 
-  <p class="banner">
-    ⚠️ <strong>This is a starter page — part of the challenge is to replace it.</strong>
-    It exists only to prove the backend works. Build your own UI (streaming, chat history,
-    a sources panel, your own styling) against the same <code>POST /ask</code> endpoint.
-    API docs are at <a href="/docs">/docs</a>.
-  </p>
+    <form id="ask-form">
+      <label for="question">Your question</label>
+      <textarea id="question" name="question" required
+        placeholder="For example: What are some tips for better sleep?"></textarea>
+      <div class="controls">
+        <div class="k-control">
+          <label for="k">Passages to read at most</label>
+          <input id="k" name="k" type="range" min="1" max="10" value="3" />
+          <output id="k-value" for="k">3</output>
+        </div>
+        <button class="ask" id="ask-button" type="submit">Ask</button>
+      </div>
+    </form>
 
-  <textarea id="q" rows="3" placeholder="Ask a wellness question…">What are some tips for better sleep?</textarea>
-  <button id="go">Ask</button>
+    <div class="examples" id="examples" aria-label="Example questions"></div>
 
-  <div id="out"></div>
+    <main id="conversation" aria-live="polite">
+      <p class="empty" id="empty">Nothing asked yet. Answers appear here, newest first.</p>
+    </main>
+  </div>
 
   <script>
-    const out = document.getElementById("out");
-    document.getElementById("go").addEventListener("click", async () => {
-      const question = document.getElementById("q").value.trim();
-      if (!question) return;
-      out.innerHTML = "<p>Thinking…</p>";
+    "use strict";
+
+    const EXAMPLES = [
+      "What are some tips for better sleep?",
+      "What should my morning routine and my evening routine look like?",
+      "What dose of ibuprofen should I take for a migraine?",
+      "What is 125 * 8?",
+    ];
+
+    const form = document.getElementById("ask-form");
+    const questionBox = document.getElementById("question");
+    const kSlider = document.getElementById("k");
+    const kValue = document.getElementById("k-value");
+    const askButton = document.getElementById("ask-button");
+    const conversation = document.getElementById("conversation");
+
+    // Build an element with text content. Everything that comes back from the
+    // API goes through textContent, never innerHTML, so an answer cannot inject markup.
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    // Turn "some **bold** text" into text nodes and <strong> nodes.
+    function appendInline(parent, text) {
+      const parts = text.split(/(\*\*[^*]+\*\*)/g);
+      for (const part of parts) {
+        if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+          parent.appendChild(el("strong", "", part.slice(2, -2)));
+        } else if (part) {
+          parent.appendChild(document.createTextNode(part));
+        }
+      }
+    }
+
+    // The model answers in light Markdown: headings, bullet lists, numbered
+    // lists, bold. Render just those, line by line.
+    function renderAnswer(text) {
+      const box = el("div", "answer");
+      let list = null;
+      let paragraph = null;
+
+      for (const rawLine of text.split("\n")) {
+        const line = rawLine.trim();
+        const bullet = line.match(/^[-*•]\s+(.*)$/);
+        const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+        const heading = line.match(/^#{1,6}\s+(.*)$/);
+
+        if (!line) { list = null; paragraph = null; continue; }
+
+        if (heading) {
+          list = null; paragraph = null;
+          appendInline(box.appendChild(el("h3")), heading[1]);
+        } else if (bullet || numbered) {
+          const wanted = bullet ? "UL" : "OL";
+          if (!list || list.tagName !== wanted) list = box.appendChild(el(wanted.toLowerCase()));
+          paragraph = null;
+          appendInline(list.appendChild(el("li")), (bullet || numbered)[1]);
+        } else {
+          list = null;
+          if (!paragraph) paragraph = box.appendChild(el("p"));
+          else paragraph.appendChild(document.createTextNode(" "));
+          appendInline(paragraph, line);
+        }
+      }
+      return box;
+    }
+
+    function renderSources(sources) {
+      const details = el("details");
+      details.open = true;
+      details.appendChild(el("summary", "", `Passages it read (${sources.length})`));
+      for (const source of sources) {
+        const item = el("p", "source");
+        // A score of 0 is the placeholder a plain retriever gives, so it is not shown.
+        const label = source.score > 0
+          ? `Chunk ${source.chunk_id} · score ${source.score.toFixed(3)}`
+          : `Chunk ${source.chunk_id}`;
+        item.appendChild(el("span", "chunk", label));
+        item.appendChild(el("span", "preview", source.preview));
+        details.appendChild(item);
+      }
+      return details;
+    }
+
+    function renderTrace(trace) {
+      const details = el("details");
+      details.appendChild(el("summary", "", `How it got there (${trace.length} steps)`));
+      const list = el("ol", "trace");
+      for (const step of trace) {
+        const row = el("li");
+        row.appendChild(el("span", "node", step.node));
+        row.appendChild(el("span", "detail", step.detail));
+        list.appendChild(row);
+      }
+      details.appendChild(list);
+      return details;
+    }
+
+    // FastAPI sends validation problems as a list and other problems as a string.
+    function errorMessage(status, body) {
+      const detail = body && body.detail;
+      if (Array.isArray(detail)) {
+        return `${status}: ` + detail.map((d) => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ");
+      }
+      return `${status}: ${detail || "the request failed"}`;
+    }
+
+    async function ask(question, k) {
+      document.getElementById("empty")?.remove();
+
+      const turn = el("article", "turn");
+      turn.appendChild(el("p", "question", question));
+      const pending = turn.appendChild(el("p", "thinking", "Thinking…"));
+      conversation.prepend(turn);
+
+      askButton.disabled = true;
+      const started = performance.now();
       try {
-        const res = await fetch("/ask", {
+        const response = await fetch("/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, k: 3 }),
+          body: JSON.stringify({ question, k }),
         });
-        if (!res.ok) {
-          const err = await res.json().catch(() => ({}));
-          out.innerHTML = `<p class="banner">${res.status}: ${err.detail || "request failed"}</p>`;
+        const body = await response.json().catch(() => ({}));
+        pending.remove();
+
+        if (!response.ok) {
+          turn.appendChild(el("p", "error", errorMessage(response.status, body)));
           return;
         }
-        const data = await res.json();
-        const sources = (data.sources || [])
-          .map((s) => `<div class="source">[chunk ${s.chunk_id} · ${s.score.toFixed(3)}] ${s.preview}</div>`)
-          .join("");
-        out.innerHTML =
-          `<div class="answer">${data.answer}</div>` +
-          `<p><span class="tag">retrieval: ${data.used_retrieval ? "used" : "not used"}</span></p>` +
-          sources;
-      } catch (e) {
-        out.innerHTML = `<p class="banner">Network error: ${e}</p>`;
+
+        const seconds = ((performance.now() - started) / 1000).toFixed(1);
+        const badge = body.used_retrieval
+          ? el("span", "badge searched", "Searched the guide")
+          : el("span", "badge direct", "Answered without searching");
+        const head = el("div");
+        head.appendChild(badge);
+        head.appendChild(el("span", "meta", `${seconds}s`));
+        turn.appendChild(head);
+
+        turn.appendChild(renderAnswer(body.answer));
+        if (body.sources && body.sources.length) turn.appendChild(renderSources(body.sources));
+        if (body.trace && body.trace.length) turn.appendChild(renderTrace(body.trace));
+      } catch (error) {
+        pending.remove();
+        turn.appendChild(el("p", "error", `Could not reach the service: ${error.message}`));
+      } finally {
+        askButton.disabled = false;
+        questionBox.focus();
+      }
+    }
+
+    async function checkHealth() {
+      const dot = document.getElementById("status-dot");
+      const text = document.getElementById("status-text");
+      try {
+        const health = await (await fetch("/health")).json();
+        dot.className = "dot " + (health.agent_ready ? "ready" : "down");
+        text.textContent = health.agent_ready ? "ready" : "running, but the agent is not built";
+      } catch {
+        dot.className = "dot down";
+        text.textContent = "service not reachable";
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = questionBox.value.trim();
+      if (!question || askButton.disabled) return;
+      questionBox.value = "";
+      ask(question, Number(kSlider.value));
+    });
+
+    // Enter sends, Shift+Enter makes a new line.
+    questionBox.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
       }
     });
+
+    kSlider.addEventListener("input", () => { kValue.textContent = kSlider.value; });
+
+    const examples = document.getElementById("examples");
+    for (const example of EXAMPLES) {
+      const chip = el("button", "", example);
+      chip.type = "button";
+      chip.addEventListener("click", () => {
+        if (!askButton.disabled) ask(example, Number(kSlider.value));
+      });
+      examples.appendChild(chip);
+    }
+
+    checkHealth();
+
+    // ?q=... in the address asks that question on load, so a link can show a result.
+    const preset = new URLSearchParams(location.search).get("q");
+    if (preset) ask(preset, Number(kSlider.value));
   </script>
 </body>
 </html>

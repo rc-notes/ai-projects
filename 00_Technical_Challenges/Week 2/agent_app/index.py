@@ -1,8 +1,6 @@
 """Stage 1: load, split, embed the corpus, and hand back a retriever.
 
-YOUR CODE GOES HERE. `build_retriever` raises NotImplementedError.
-
-You did all of this in the Session 4 notebook (`Agentic_RAG_From_Scratch.ipynb`,
+The same four moves as the Session 4 notebook (`Agentic_RAG_From_Scratch.ipynb`,
 Task 4). Two differences here:
   - `api.py` calls this exactly once, in the FastAPI lifespan, and holds the retriever for
     the life of the process — never once per request (Week 1's CLI re-embedded every run).
@@ -12,7 +10,13 @@ Task 4). Two differences here:
 
 from pathlib import Path
 
+from langchain_community.document_loaders import TextLoader
 from langchain_core.retrievers import BaseRetriever
+from langchain_openai import OpenAIEmbeddings
+from langchain_qdrant import QdrantVectorStore
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from qdrant_client import QdrantClient
+from qdrant_client.http.models import Distance, VectorParams
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 QDRANT_PATH = Path(__file__).resolve().parent.parent / "qdrant_storage"  # on-disk, gitignored
@@ -21,6 +25,10 @@ QDRANT_PATH = Path(__file__).resolve().parent.parent / "qdrant_storage"  # on-di
 # (gpt-5.6-luna/terra are reasoning-only and can't tool-call over chat completions.)
 CHAT_MODEL = "gpt-5.4-mini"
 EMBEDDING_MODEL = "text-embedding-3-small"
+
+COLLECTION_NAME = "wellness_guide"
+CHUNK_SIZE = 500
+CHUNK_OVERLAP = 100
 
 
 def build_retriever(corpus_path: Path, k: int = 3) -> BaseRetriever:
@@ -55,4 +63,35 @@ def build_retriever(corpus_path: Path, k: int = 3) -> BaseRetriever:
     Hosted/shared instead? Run a Qdrant server and swap the client for
     `QdrantClient(url="http://localhost:6333")` — that's the multi-process production path.
     """
-    raise NotImplementedError("Write build_retriever() in agent_app/index.py")
+    documents = TextLoader(str(corpus_path), encoding="utf-8").load()
+    splitter = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
+    chunks = splitter.split_documents(documents)
+    # A chunk's position in the split is its id. It has to be stamped before the
+    # chunk is stored, because it is what Source.chunk_id reports later.
+    for chunk_id, chunk in enumerate(chunks):
+        chunk.metadata["chunk_id"] = chunk_id
+
+    embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL)
+    client = QdrantClient(path=str(QDRANT_PATH))
+
+    if not client.collection_exists(COLLECTION_NAME):
+        # Ask the model for its vector size instead of hard-coding 1536, so a
+        # different embedding model only needs EMBEDDING_MODEL changed.
+        dimension = len(embeddings.embed_query("dimension probe"))
+        client.create_collection(
+            collection_name=COLLECTION_NAME,
+            vectors_config=VectorParams(size=dimension, distance=Distance.COSINE),
+        )
+
+    vector_store = QdrantVectorStore(
+        client=client,
+        collection_name=COLLECTION_NAME,
+        embedding=embeddings,
+    )
+
+    # Embed only when the collection is empty. Every later boot finds the
+    # vectors on disk and pays nothing.
+    if client.count(COLLECTION_NAME).count == 0:
+        vector_store.add_documents(chunks)
+
+    return vector_store.as_retriever(search_kwargs={"k": k})
