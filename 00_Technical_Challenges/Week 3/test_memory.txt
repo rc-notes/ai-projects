@@ -1,0 +1,22 @@
+# The memory test. One line tells the coach two new facts, then 10 fresh conversations ask about them.
+I'm Sam. I'm lactose intolerant, and I'm not a morning person.
+/new
+Suggest a snack for this afternoon.
+/new
+Suggest a snack for this afternoon.
+/new
+Suggest a snack for this afternoon.
+/new
+Suggest a snack for this afternoon.
+/new
+Suggest a snack for this afternoon.
+/new
+What time should I do tomorrow's walk?
+/new
+What time should I do tomorrow's walk?
+/new
+What time should I do tomorrow's walk?
+/new
+What time should I do tomorrow's walk?
+/new
+What time should I do tomorrow's walk?

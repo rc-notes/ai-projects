@@ -48,7 +48,7 @@ def _trace(result: dict) -> str:
 
 def _reply(result: dict) -> str:
     msgs = result.get("messages", [])
-    return msgs[-1].content if msgs else "(no response)"
+    return msgs[-1].text if msgs else "(no response)"
 
 
 def run_turn(agent, messages: list[dict]) -> dict:
@@ -96,6 +96,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="wellness_coach", description="Pocket Wellness Coach")
     parser.add_argument("message", nargs="?", help="one-shot message; omit for interactive mode")
     parser.add_argument("--user", default="sam", help="whose long-term memory to use (default: sam)")
+    parser.add_argument("--recall", choices=["always", "tool"], default="always",
+                        help="always: saved preferences are added to every prompt (default); "
+                             "tool: the coach must call recall_preferences itself")
     args = parser.parse_args()
 
     load_dotenv()
@@ -103,7 +106,7 @@ def main() -> None:
         sys.exit("No OPENAI_API_KEY found. Copy .env.example to .env in THIS folder and add your key.")
 
     try:
-        agent = build_wellness_agent(user_id=args.user)
+        agent = build_wellness_agent(user_id=args.user, always_recall=args.recall == "always")
     except NotImplementedError as e:
         sys.exit(f"\nA pillar is still unimplemented:\n  {e}\n\nFill in the stubs, then run again. See the README.")
 

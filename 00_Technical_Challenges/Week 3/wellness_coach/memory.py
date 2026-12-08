@@ -11,6 +11,9 @@ Two functions:
     build_store()                 -> a semantic InMemoryStore (embeddings on)
     make_memory_tools(store, user_id) -> [remember_preference, recall_preferences]
 
+Plus ``list_preferences(store, user_id)``, which reads back everything saved for
+one user. The always-on recall in ``agent.py`` uses it.
+
 Reference: Session 5 ``aimakerspace/stores.py`` (``create_memory_store``) and the
 Deep Agents notebook, Task 8 (``remember_fact`` / ``recall_facts``). Read them,
 then write your own - pasting them in is not the assignment.
@@ -18,10 +21,15 @@ then write your own - pasting them in is not the assignment.
 
 from __future__ import annotations
 
+import uuid
+
+from langchain_core.tools import tool
+from langchain_openai import OpenAIEmbeddings
 from langgraph.store.memory import InMemoryStore
 
 EMBED_MODEL = "text-embedding-3-small"
 EMBED_DIMS = 1536
+RECALL_LIMIT = 5
 
 
 def build_store() -> InMemoryStore:
@@ -42,7 +50,19 @@ def build_store() -> InMemoryStore:
         the core challenge (one run, many conversations); making it survive a
         restart - SqliteStore / PostgresStore - is the headline Step 4 swap.
     """
-    raise NotImplementedError("memory.py: implement build_store (Pillar ④)")
+    embeddings = OpenAIEmbeddings(model=EMBED_MODEL)
+    return InMemoryStore(index={"embed": embeddings, "dims": EMBED_DIMS})
+
+
+def preference_namespace(user_id: str) -> tuple[str, str]:
+    """Where one user's preferences live in the store, apart from everyone else's."""
+    return (user_id, "preferences")
+
+
+def list_preferences(store: InMemoryStore, user_id: str, limit: int = 20) -> list[str]:
+    """Everything saved for this user, up to ``limit`` items, with no search query."""
+    items = store.search(preference_namespace(user_id), limit=limit)
+    return [item.value["text"] for item in items]
 
 
 def make_memory_tools(store: InMemoryStore, user_id: str) -> list:
@@ -72,4 +92,20 @@ def make_memory_tools(store: InMemoryStore, user_id: str) -> list:
         each hit's ``.value["text"]`` is what you stored. This is Deep Agents
         Task 8's ``remember_fact`` / ``recall_facts``, scoped to ``user_id``.
     """
-    raise NotImplementedError("memory.py: implement make_memory_tools (Pillar ④)")
+    namespace = preference_namespace(user_id)
+
+    @tool
+    def remember_preference(preference: str) -> str:
+        """Save one durable fact about the user: a goal, constraint, injury, allergy, or preference."""
+        store.put(namespace, str(uuid.uuid4()), {"text": preference})
+        return f"Remembered: {preference}"
+
+    @tool
+    def recall_preferences(query: str) -> str:
+        """Look up what is already known about the user that relates to the query."""
+        hits = store.search(namespace, query=query, limit=RECALL_LIMIT)
+        if not hits:
+            return "(nothing remembered about this user yet)"
+        return "\n".join(f"- {hit.value['text']}" for hit in hits)
+
+    return [remember_preference, recall_preferences]

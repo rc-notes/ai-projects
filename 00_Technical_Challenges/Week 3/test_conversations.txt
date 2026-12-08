@@ -1,0 +1,9 @@
+# The test lines, typed in this order. /new starts a fresh conversation.
+Hi, I'm Sam. Start my 30-day wellness challenge. My goals are more energy and better sleep. I have 20 minutes a day and no equipment. I'm also lactose intolerant.
+Day 1 check-in: did the 10 minute walk, felt good, slept 7 hours.
+Day 3 check-in: skipped the walk, my knee was sore. Slept 6 hours.
+The morning walk isn't working, I'm not a morning person.
+Write my week 1 summary.
+/new
+Suggest a snack for this afternoon.
+Give me a knee-safe week of workouts.

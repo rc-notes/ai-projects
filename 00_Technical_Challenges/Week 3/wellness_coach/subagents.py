@@ -16,6 +16,38 @@ from __future__ import annotations
 
 from langchain_openai import ChatOpenAI
 
+USER_CONSTRAINTS = (
+    "The user is Sam. Sam has a bad knee: nothing high-impact, so no running, "
+    "jumping, or deep lunges. Sam has a peanut allergy: no peanuts, peanut "
+    "butter, or peanut oil, in any meal or snack."
+)
+
+# name, when the coordinator should pick it, and what it is told to do.
+SPECIALISTS = [
+    (
+        "exercise-specialist",
+        "Workouts, movement, and activity schedules. Use for any exercise or "
+        "physical-activity part of a plan, and for changing one after feedback.",
+        "You plan exercise for a wellness coach. Give a concrete schedule: the "
+        "activity, how long, and how hard, for each day asked about. Start "
+        "easy and build up week by week.",
+    ),
+    (
+        "nutrition-specialist",
+        "Meals, snacks, hydration, and eating habits. Use for any food or "
+        "drink part of a plan, and for changing one after feedback.",
+        "You plan eating habits for a wellness coach. Give specific meals and "
+        "snacks with plain ingredients, and simple daily targets such as "
+        "water and fiber. Check every item against the user's allergy.",
+    ),
+    (
+        "sleep-specialist",
+        "Sleep, stress, and wind-down routines. Use for any sleep, rest, or "
+        "stress-management part of a plan, and for changing one after feedback.",
+        "You plan sleep and stress habits for a wellness coach. Give a "
+        "concrete routine: times, steps, and one small habit to add each week.",
+    ),
+]
 
 def build_specialists(worker: ChatOpenAI, tools: list | None = None) -> list[dict]:
     """Return **at least two** specialist subagent definitions.
@@ -46,4 +78,19 @@ def build_specialists(worker: ChatOpenAI, tools: list | None = None) -> list[dic
         from Deep Agents Task 12's ``specialist(name, desc, expertise)`` helper,
         then write prompts in your own words.
     """
-    raise NotImplementedError("subagents.py: implement build_specialists (Pillar ③)")
+    shared_tools = list(tools or [])
+    return [
+        {
+            "name": name,
+            "description": description,
+            "system_prompt": (
+                f"{role}\n\n{USER_CONSTRAINTS}\n\n"
+                "Search the wellness guide for facts before you rely on your own "
+                "knowledge. Reply with the finished piece only, in Markdown, "
+                "ready to be saved to a file. Do not ask questions back."
+            ),
+            "model": worker,
+            "tools": shared_tools,
+        }
+        for name, description, role in SPECIALISTS
+    ]
