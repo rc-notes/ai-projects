@@ -2,7 +2,7 @@
 
 A drafting assistant for personal trainers at a community gym. A trainer pastes a member's question; the assistant drafts a reply grounded in the gym's own wellness guide and in MedlinePlus, respects what it knows about that member, escalates medical red flags, and leaves the trainer to review and send.
 
-- Live app: (link added after deployment)
+- Live app: [https://aie11-challenge-service.onrender.com](https://aie11-challenge-service.onrender.com) (free tier: after 15 minutes idle the first request wakes it, which can take about a minute)
 - Representative trace: [https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r](https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r)
 - The write-up of certification tasks 1 to 7 follows the quick start.
 
@@ -213,7 +213,7 @@ One known flaw: the guide's last section, "APPENDIX: QUICK REFERENCE GUIDES", ha
 ## Task 4. The prototype
 
 1. **End-to-end agentic RAG prototype.** The code is in `app/`: retrieval over the guide, an external tool (MedlinePlus), long-term member memory and short-term thread memory, on FastAPI with `gpt-5.4-mini`.
-2. **Public deployment.** (link added after deployment)
+2. **Public deployment.** [https://aie11-challenge-service.onrender.com](https://aie11-challenge-service.onrender.com), a Render free web service, deployed from this folder. Checked on Dec 22: `/health` returns 44 chunks; the fiber question returned "25–35 grams per day" from `member_wellness_guide#19` in 5.9 seconds, slower than the 2 to 3 seconds measured locally; the tax question got the one-line decline; a bad member id got 422.
 3. **Tracing.** LangSmith is wired in through environment variables. [A representative trace](https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r) shows one request: the middleware adding the member's saved fact (a peanut allergy) to the model's instructions, the model calling `search_gym_guide` with its own search phrase, the guide passages returned, and a second model call writing the draft.
 4. **Agent-ready repo.** This README's quick start; `AGENTS.md` with the layout, commands and conventions; `.env.example`; `.env` is git-ignored and no key is in the repository.
 
