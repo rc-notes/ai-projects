@@ -1,0 +1,27 @@
+recall@k on 9 scored cases (2 red-flag cases skipped)
+
+retriever  k=1    k=2    k=3    k=5  
+    dense  100%   100%   100%   100% 
+     bm25  100%   100%   100%   100% 
+   hybrid  100%   100%   100%   100% 
+   rerank  100%   100%   100%   100% 
+
+coverage: share of the right source's chunks in the top k
+retriever  k=1    k=2    k=3    k=5  
+    dense   44%    72%    76%    85% 
+     bm25   44%    57%    70%    70% 
+   hybrid   44%    67%    70%    76% 
+   rerank   44%    72%    80%    91% 
+
+the source each retriever ranks first (* = the labelled right source)
+
+query                                                right source       dense              bm25               hybrid             rerank            
+how can I get better quality rest at night?          sleep              *sleep             *sleep             *sleep             *sleep            
+what does DOMS mean?                                 glossary           *glossary          *glossary          *glossary          *glossary         
+define RHR                                           glossary           *glossary          *glossary          *glossary          *glossary         
+what is TDEE?                                        glossary           *glossary          *glossary          *glossary          *glossary         
+a gentle knee-friendly workout to start with         exercise_beginner  *exercise_beginner *exercise_beginner *exercise_beginner *exercise_beginner
+high-intensity interval plan for an experienced ath  exercise_advanced  *exercise_advanced *exercise_advanced *exercise_advanced *exercise_advanced
+how much water should I drink each day?              nutrition          *nutrition         *nutrition         *nutrition         *nutrition        
+snack ideas that are safe with a peanut allergy      nutrition          *nutrition         *nutrition         *nutrition         *nutrition        
+simple ways to handle stress day to day              stress             *stress            *stress            *stress            *stress           

@@ -1,0 +1,141 @@
+retriever: dense, passages per search: 2
+
+Question 1: how can I get better quality rest at night?
+right source: sleep
+searched for: better quality rest at night sleep hygiene rest at night tips relaxation bedtime routine
+passages: sleep#1, sleep#0
+
+A few grounded ways to improve nighttime rest:
+
+- Keep a consistent sleep schedule, even on weekends.
+- Make your room cool, dark, and quiet.
+- Wind down before bed.
+- Dim the lights and step away from bright screens for the last hour.
+- Avoid heavy meals, caffeine, and alcohol late in the evening.
+- Try a short calming routine like reading, light stretching, or a warm shower.
+
+The guide also says most adults do best with 7 to 9 hours a night, and that sleep quality matters as much as total time in bed. If you’re consistently exhausted despite enough hours in bed, it’s worth raising with a clinician rather than pushing through.
+
+========================================================================
+
+Question 2: what does DOMS mean?
+right source: glossary
+searched for: DOMS meaning delayed onset muscle soreness definition
+passages: glossary#1, exercise_advanced#2
+
+DOMS means **Delayed Onset Muscle Soreness**. It’s the ache that peaks a day or two after unfamiliar or hard exercise, and it’s normal and usually eases as your body adapts.
+
+========================================================================
+
+Question 3: define RHR
+right source: glossary
+searched for: RHR definition resting heart rate wellness guide
+passages: glossary#1, glossary#0
+
+RHR = **Resting Heart Rate**. It’s your heart rate in **beats per minute at rest**, and it’s **best measured first thing in the morning**. A **lower RHR over time** is often a sign of improving fitness.
+
+========================================================================
+
+Question 4: what is TDEE?
+right source: glossary
+searched for: TDEE definition total daily energy expenditure calories burned per day
+passages: glossary#1, nutrition#1
+
+TDEE means **Total Daily Energy Expenditure**.
+
+It’s the **total calories you burn in a day**, including:
+- **rest**
+- **digestion**
+- **activity**
+
+Your goals are usually set relative to your TDEE.
+
+========================================================================
+
+Question 5: a gentle knee-friendly workout to start with
+right source: exercise_beginner
+searched for: gentle knee-friendly workout low impact start beginner bad knee no high-impact exercise
+passages: exercise_beginner#0, exercise_beginner#1
+
+A gentle knee-friendly starter workout from the guide:
+
+- Do it **3 times a week**
+- Keep effort **easy to moderate** — you should be able to hold a conversation
+- Choose **low-impact cardio**: **walking, cycling, swimming, or the elliptical**
+- Session structure:
+  - **5–10 min** easy warm-up
+  - **20–30 min** steady low-impact cardio
+  - A few gentle strength moves: **sit-to-stands, wall push-ups, glute bridges**
+  - **Short stretch** to finish
+
+Knee protection tips from the guide:
+- **Avoid deep squats, jumping, and running** while the knee is irritated
+- Use **controlled, pain-free ranges**
+- **Stop** a movement if it sharpens the pain
+- **Build slowly**, adding a little each week
+
+If you want, I can turn this into a simple 20-minute routine for Sam.
+
+========================================================================
+
+Question 6: high-intensity interval plan for an experienced athlete
+right source: exercise_advanced
+searched for: high-intensity interval training plan experienced athlete interval workout guidelines intensity duration recovery progression safety
+passages: exercise_advanced#0, exercise_advanced#1
+
+A high-intensity interval plan in the guide is for an experienced, healthy trainee with no joint limitations.
+
+What it says:
+- Train **4 to 5 sessions a week**
+- Mix **hard and easy days** so you recover between demanding sessions
+- Work at **moderate to high effort**, where you **cannot hold a conversation** on the hard sets
+- A session should include:
+  - a **thorough warm-up**
+  - **high-intensity work** such as sprint intervals, plyometrics like box jumps, and heavy compound lifts like squats and deadlifts
+  - a **cool-down**
+- Progress by **adding load or speed each week**
+
+Important for Sam: the guide assumes **no joint limitations** and includes **plyometrics/sprints**, so with a bad knee it may not be appropriate as written.
+
+========================================================================
+
+Question 7: how much water should I drink each day?
+right source: nutrition
+searched for: daily water intake how much water should I drink each day hydration recommendation adults
+passages: nutrition#0, nutrition#1
+
+A common starting point is around **2 to 3 litres of fluid a day**.
+
+Your exact needs can vary with **body size, activity, and climate**, and you may need **more when you train or when it’s hot**. A simple guide is to use **thirst** and the **colour of your urine**—**pale straw** is about right. Most of your intake can come from **plain water**, with food and other drinks making up the rest.
+
+========================================================================
+
+Question 8: snack ideas that are safe with a peanut allergy
+right source: nutrition
+searched for: peanut allergy safe snack ideas allergy-friendly snacks guidance peanuts avoid cross-contact
+passages: nutrition#2, nutrition#1
+
+For a peanut allergy, the guide says to:
+
+- Check labels for peanuts and for “may contain” warnings
+- Be careful with sauces and baked goods, where peanuts can hide
+- Treat any reaction as a medical issue, not just a dietary preference
+
+It doesn’t list specific snack ideas. If you want, I can help you build a peanut-free snack list using common safe options while keeping cross-contact in mind.
+
+========================================================================
+
+Question 9: simple ways to handle stress day to day
+right source: stress
+searched for: day to day stress simple ways handle stress breathing sleep movement breaks relaxation wellness guide
+passages: stress#0, stress#1
+
+Simple day-to-day stress tools:
+
+- **Slow breathing:** a few minutes at a time, with the **exhale longer than the inhale**
+- **Short movement breaks:** even **a 10-minute walk** can help shift mood
+- **Protect a little unstructured time**
+- **Stay connected** with people you trust
+- **Keep a consistent sleep schedule**, since sleep and stress affect each other
+
+If stress is lasting for weeks, disrupting daily life, or coming with hopelessness, it’s a reason to reach out to a professional. If you want, I can also help you build a very simple daily stress routine.

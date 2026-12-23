@@ -1,0 +1,9 @@
+$ uv run python -m coach_retrieval compare
+recall@5 on 9 reviewed cases (2 red-flag cases skipped):
+
+    dense  100%
+     bm25  100%
+   hybrid  100%
+   rerank  100%
+
+(which retriever does this corpus want? that is your Build/improve answer.)

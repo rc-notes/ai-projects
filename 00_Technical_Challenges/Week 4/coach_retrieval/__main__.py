@@ -53,12 +53,13 @@ def _build_retrievers(names: list[str]) -> dict:
 
 
 def cmd_ask(args) -> None:
-    from .agent import build_coach
+    from .agent import build_coach, passages_used
 
     retriever = _build_retrievers([args.retriever])[args.retriever]
     coach = build_coach(retriever)
     result = coach.invoke({"messages": [{"role": "user", "content": args.message}]})
-    print(result["messages"][-1].content)
+    print(result["messages"][-1].text)
+    print("\npassages it read: " + (", ".join(passages_used(result)) or "(none, it did not search)"))
 
 
 def cmd_eval(args) -> None:
@@ -78,7 +79,8 @@ def cmd_compare(args) -> None:
 
     cases = load_eval_cases()
     built = _build_retrievers(RETRIEVER_NAMES)
-    print(f"recall@{args.k} on {len(cases)} reviewed cases:\n")
+    scored = sum(not c.red_flag for c in cases)
+    print(f"recall@{args.k} on {scored} reviewed cases ({len(cases) - scored} red-flag cases skipped):\n")
     for name in RETRIEVER_NAMES:
         print(f"  {name:>7}  {recall_at_k(built[name], cases, k=args.k):.0%}")
     print("\n(which retriever does this corpus want? that is your Build/improve answer.)")
@@ -90,7 +92,7 @@ def main() -> None:
 
     p_ask = sub.add_parser("ask", help="answer a question through the coach")
     p_ask.add_argument("message")
-    p_ask.add_argument("--retriever", choices=RETRIEVER_NAMES, default="rerank")
+    p_ask.add_argument("--retriever", choices=RETRIEVER_NAMES, default="dense")
     p_ask.set_defaults(func=cmd_ask)
 
     p_eval = sub.add_parser("eval", help="score one retriever on the eval set")

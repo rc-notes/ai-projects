@@ -1,0 +1,142 @@
+retriever: dense, passages per search: 2
+
+Question 1: how can I get better quality rest at night?
+right source: sleep
+searched for: better quality rest at night sleep hygiene tips night rest improve sleep quality
+passages: sleep#0, sleep#1
+
+To get better quality rest at night, the guide suggests:
+
+- Keep a consistent sleep schedule, even on weekends.
+- Make your bedroom cool, dark, and quiet.
+- Wind down before bed.
+- Dim the lights and step away from bright screens for the last hour.
+- Avoid heavy meals, caffeine, and alcohol late in the evening.
+- Try a short calming routine like reading, light stretching, or a warm shower.
+
+It also notes that if you’re consistently exhausted despite enough hours in bed, it’s worth raising with a clinician.
+
+========================================================================
+
+Question 2: what does DOMS mean?
+right source: glossary
+searched for: DOMS meaning delayed onset muscle soreness definition
+passages: glossary#1, exercise_advanced#2
+
+DOMS means **Delayed Onset Muscle Soreness**. It’s the ache that peaks a day or two after unfamiliar or hard exercise, and it’s normal as your body adapts.
+
+========================================================================
+
+Question 3: define RHR
+right source: glossary
+searched for: RHR definition resting heart rate wellness guide
+passages: glossary#1, glossary#0
+
+RHR stands for **Resting Heart Rate**.
+
+It’s your **beats per minute at rest**, and it’s best measured **first thing in the morning**. A **lower RHR over time** is often a sign of improving fitness.
+
+========================================================================
+
+Question 4: what is TDEE?
+right source: glossary
+searched for: TDEE definition total daily energy expenditure wellness guide
+passages: glossary#1, glossary#0
+
+TDEE means **Total Daily Energy Expenditure**. It’s **the total calories you burn in a day**, including **rest, digestion, and activity**. Goals are often set relative to it.
+
+========================================================================
+
+Question 5: a gentle knee-friendly workout to start with
+right source: exercise_beginner
+searched for: gentle knee-friendly workout beginner low-impact exercise knee pain safe options no high impact
+passages: exercise_beginner#0, exercise_beginner#1
+
+A gentle knee-friendly workout to start with:
+
+- **3 sessions a week**
+- Keep it **easy to moderate** — you should be able to **hold a conversation**
+- Choose **low-impact cardio** like **walking, cycling, swimming, or the elliptical**
+- A simple session:
+  - **5–10 minutes** easy warm-up
+  - **20–30 minutes** steady low-impact cardio
+  - A few gentle strength moves:
+    - **sit-to-stands**
+    - **wall push-ups**
+    - **glute bridges**
+  - **Short stretch** to finish
+
+For your knee:
+- **Avoid deep squats, jumping, and running** while it’s irritated
+- Use **controlled, pain-free ranges**
+- **Stop** if a movement **sharpens the pain**
+- Build up **slowly** each week
+
+If you’re having **sharp, swelling, or persistent knee pain**, get checked by a professional before continuing.
+
+========================================================================
+
+Question 6: high-intensity interval plan for an experienced athlete
+right source: exercise_advanced
+searched for: high-intensity interval plan experienced athlete interval training safety guidance high-impact knee modifications
+passages: exercise_beginner#0, exercise_beginner#1
+
+I couldn’t find a specific high-intensity interval plan in the wellness guide.
+
+What it does say is:
+- For a sensitive or sore knee, use **low-impact** options like **walking, cycling, swimming, or the elliptical**.
+- **Avoid deep squats, jumping, and running** while the knee is irritated.
+- Use **controlled, pain-free ranges** and stop any movement that sharpens pain.
+- Build volume slowly, adding a little each week.
+
+If you want, I can help you adapt a **low-impact interval session** based on that guidance.
+
+========================================================================
+
+Question 7: how much water should I drink each day?
+right source: nutrition
+searched for: daily water intake how much water should I drink each day hydration guidance general adults
+passages: nutrition#0, nutrition#1
+
+A common starting point is around **2 to 3 litres of fluid a day**.
+
+That can be **more when you train or when it’s hot**. A simple everyday guide is:
+- **Drink when you’re thirsty**
+- Aim for **pale straw-colored urine**
+
+Most of that fluid can come from **plain water**, with food and other drinks making up the rest.
+
+========================================================================
+
+Question 8: snack ideas that are safe with a peanut allergy
+right source: nutrition
+searched for: snack ideas peanut allergy safe snacks allergy avoidance general snack suggestions
+passages: nutrition#2, nutrition#1
+
+For a peanut allergy, the key guidance is to:
+
+- check labels for peanuts
+- check for “may contain” warnings
+- be careful with sauces and baked goods where peanuts can hide
+- treat any uncertain reaction as a medical issue, not a dietary preference
+
+The passages I found don’t list specific snack ideas. If you want, I can help you think through snack options by checking ingredients and “may contain” risks.
+
+========================================================================
+
+Question 9: simple ways to handle stress day to day
+right source: stress
+searched for: simple day-to-day ways to handle stress coping relaxation breathing sleep movement mindfulness practical tips
+passages: stress#0, stress#1
+
+Simple day-to-day ways to handle stress:
+
+- Do a few minutes of slow breathing, with the exhale longer than the inhale.
+- Take a short walk or do another brief movement break.
+- Protect a little unstructured time in your day.
+- Stay connected with people you trust.
+- Keep a consistent sleep schedule.
+
+Small daily habits like these can help because stress and sleep affect each other.
+
+If your stress lasts for weeks, disrupts daily life, or comes with hopelessness, it’s a good idea to reach out to a professional. If you have thoughts of harming yourself, treat it as urgent and contact a crisis line or emergency services.

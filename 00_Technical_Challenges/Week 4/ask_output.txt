@@ -1,0 +1,21 @@
+$ uv run python -m coach_retrieval ask "a knee-friendly workout to start with"
+A good knee-friendly place to start is a low-impact routine:
+
+- **3 sessions a week**
+- Keep it **easy to moderate** — you should be able to hold a conversation
+- Choose **low-impact cardio** like **walking, cycling, swimming, or the elliptical**
+- Add a few gentle strength moves:
+  - **Sit-to-stands**
+  - **Wall push-ups**
+  - **Glute bridges**
+- Finish with a **short stretch**
+
+A simple session could be:
+1. **5–10 minutes** easy warm-up  
+2. **20–30 minutes** steady low-impact cardio  
+3. A few gentle strength exercises  
+4. Short stretch  
+
+For a sore knee, the guidance says to **avoid deep squats, jumping, and running**, and to use **controlled, pain-free ranges**. If a movement makes the pain sharper, **stop**. If your knee pain is **sharp, swelling, or persistent**, it’s a reason to see a professional before continuing.
+
+passages it read: exercise_beginner#0, exercise_beginner#1

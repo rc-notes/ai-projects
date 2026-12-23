@@ -1,0 +1,3 @@
+$ uv run python -m coach_retrieval eval --retriever dense --k 2
+  dense  recall@2: 100%
+  dense  contextual relevancy: 0.59

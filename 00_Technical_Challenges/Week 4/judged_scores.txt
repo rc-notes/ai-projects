@@ -1,0 +1,246 @@
+The judged contextual-relevancy score (DeepEval, judge gpt-5.4-nano), saved from judge_all.py.
+Each block is one run of one retriever over the 9 scored questions: the mean, the judge's
+token use and cost, then each question's score. Made on Dec 21, 2026.
+
+Hybrid was scored again after a fix that made its ranking stop depending on k; only the
+runs after the fix are here. The fix did not change dense, BM25 or rerank.
+
+========================================================================
+5 passages per question (k = 5), run 1
+========================================================================
+
+dense: contextual relevancy 0.32, recall@5 100%
+    judge: 45 calls, 22169 tokens in, 13203 tokens out, about $0.021
+    0.67  how can I get better quality rest at night?
+    0.10  what does DOMS mean?
+    0.06  define RHR
+    0.05  what is TDEE?
+    0.48  a gentle knee-friendly workout to start with
+    0.46  high-intensity interval plan for an experienced athlete
+    0.21  how much water should I drink each day?
+    0.14  snack ideas that are safe with a peanut allergy
+    0.75  simple ways to handle stress day to day
+
+bm25: contextual relevancy 0.26, recall@5 100%
+    judge: 45 calls, 22614 tokens in, 14621 tokens out, about $0.023
+    0.17  how can I get better quality rest at night?
+    0.12  what does DOMS mean?
+    0.05  define RHR
+    0.05  what is TDEE?
+    0.48  a gentle knee-friendly workout to start with
+    0.57  high-intensity interval plan for an experienced athlete
+    0.24  how much water should I drink each day?
+    0.08  snack ideas that are safe with a peanut allergy
+    0.57  simple ways to handle stress day to day
+
+hybrid: contextual relevancy 0.27, recall@5 100%
+    judge: 45 calls, 22295 tokens in, 13444 tokens out, about $0.021
+    0.22  how can I get better quality rest at night?
+    0.14  what does DOMS mean?
+    0.06  define RHR
+    0.05  what is TDEE?
+    0.48  a gentle knee-friendly workout to start with
+    0.48  high-intensity interval plan for an experienced athlete
+    0.24  how much water should I drink each day?
+    0.14  snack ideas that are safe with a peanut allergy
+    0.67  simple ways to handle stress day to day
+
+rerank: contextual relevancy 0.27, recall@5 100%
+    judge: 45 calls, 22226 tokens in, 13251 tokens out, about $0.021
+    0.45  how can I get better quality rest at night?
+    0.06  what does DOMS mean?
+    0.06  define RHR
+    0.05  what is TDEE?
+    0.42  a gentle knee-friendly workout to start with
+    0.39  high-intensity interval plan for an experienced athlete
+    0.19  how much water should I drink each day?
+    0.15  snack ideas that are safe with a peanut allergy
+    0.69  simple ways to handle stress day to day
+
+========================================================================
+5 passages per question (k = 5), run 2
+========================================================================
+
+dense: contextual relevancy 0.33, recall@5 100%
+    judge: 45 calls, 22169 tokens in, 13363 tokens out, about $0.021
+    0.62  how can I get better quality rest at night?
+    0.14  what does DOMS mean?
+    0.06  define RHR
+    0.05  what is TDEE?
+    0.46  a gentle knee-friendly workout to start with
+    0.46  high-intensity interval plan for an experienced athlete
+    0.25  how much water should I drink each day?
+    0.14  snack ideas that are safe with a peanut allergy
+    0.76  simple ways to handle stress day to day
+
+bm25: contextual relevancy 0.24, recall@5 100%
+    judge: 45 calls, 22614 tokens in, 14477 tokens out, about $0.023
+    0.19  how can I get better quality rest at night?
+    0.13  what does DOMS mean?
+    0.06  define RHR
+    0.06  what is TDEE?
+    0.44  a gentle knee-friendly workout to start with
+    0.41  high-intensity interval plan for an experienced athlete
+    0.29  how much water should I drink each day?
+    0.15  snack ideas that are safe with a peanut allergy
+    0.49  simple ways to handle stress day to day
+
+hybrid: contextual relevancy 0.26, recall@5 100%
+    judge: 45 calls, 22295 tokens in, 14035 tokens out, about $0.022
+    0.22  how can I get better quality rest at night?
+    0.05  what does DOMS mean?
+    0.07  define RHR
+    0.04  what is TDEE?
+    0.46  a gentle knee-friendly workout to start with
+    0.45  high-intensity interval plan for an experienced athlete
+    0.24  how much water should I drink each day?
+    0.12  snack ideas that are safe with a peanut allergy
+    0.67  simple ways to handle stress day to day
+
+rerank: contextual relevancy 0.31, recall@5 100%
+    judge: 45 calls, 22226 tokens in, 12925 tokens out, about $0.021
+    0.50  how can I get better quality rest at night?
+    0.11  what does DOMS mean?
+    0.06  define RHR
+    0.05  what is TDEE?
+    0.48  a gentle knee-friendly workout to start with
+    0.50  high-intensity interval plan for an experienced athlete
+    0.22  how much water should I drink each day?
+    0.15  snack ideas that are safe with a peanut allergy
+    0.69  simple ways to handle stress day to day
+
+========================================================================
+2 passages per question (k = 2), run 1
+========================================================================
+
+dense: contextual relevancy 0.59, recall@2 100%
+    judge: 18 calls, 9121 tokens in, 4249 tokens out, about $0.007
+    1.00  how can I get better quality rest at night?
+    0.38  what does DOMS mean?
+    0.20  define RHR
+    0.20  what is TDEE?
+    0.91  a gentle knee-friendly workout to start with
+    1.00  high-intensity interval plan for an experienced athlete
+    0.33  how much water should I drink each day?
+    0.40  snack ideas that are safe with a peanut allergy
+    0.93  simple ways to handle stress day to day
+
+bm25: contextual relevancy 0.53, recall@2 100%
+    judge: 18 calls, 9147 tokens in, 4402 tokens out, about $0.007
+    0.50  how can I get better quality rest at night?
+    0.43  what does DOMS mean?
+    0.20  define RHR
+    0.20  what is TDEE?
+    1.00  a gentle knee-friendly workout to start with
+    0.78  high-intensity interval plan for an experienced athlete
+    0.50  how much water should I drink each day?
+    0.44  snack ideas that are safe with a peanut allergy
+    0.71  simple ways to handle stress day to day
+
+hybrid: contextual relevancy 0.49, recall@2 100%
+    judge: 18 calls, 9206 tokens in, 5029 tokens out, about $0.008
+    0.36  how can I get better quality rest at night?
+    0.21  what does DOMS mean?
+    0.20  define RHR
+    0.20  what is TDEE?
+    0.91  a gentle knee-friendly workout to start with
+    0.88  high-intensity interval plan for an experienced athlete
+    0.40  how much water should I drink each day?
+    0.36  snack ideas that are safe with a peanut allergy
+    0.86  simple ways to handle stress day to day
+
+rerank: contextual relevancy 0.63, recall@2 100%
+    judge: 18 calls, 9032 tokens in, 3621 tokens out, about $0.006
+    1.00  how can I get better quality rest at night?
+    0.50  what does DOMS mean?
+    0.20  define RHR
+    0.20  what is TDEE?
+    0.91  a gentle knee-friendly workout to start with
+    0.88  high-intensity interval plan for an experienced athlete
+    0.83  how much water should I drink each day?
+    0.40  snack ideas that are safe with a peanut allergy
+    0.77  simple ways to handle stress day to day
+
+========================================================================
+2 passages per question (k = 2), run 2
+========================================================================
+
+dense: contextual relevancy 0.55, recall@2 100%
+    judge: 18 calls, 9121 tokens in, 4108 tokens out, about $0.007
+    1.00  how can I get better quality rest at night?
+    0.17  what does DOMS mean?
+    0.20  define RHR
+    0.20  what is TDEE?
+    0.91  a gentle knee-friendly workout to start with
+    1.00  high-intensity interval plan for an experienced athlete
+    0.50  how much water should I drink each day?
+    0.40  snack ideas that are safe with a peanut allergy
+    0.58  simple ways to handle stress day to day
+
+bm25: contextual relevancy 0.52, recall@2 100%
+    judge: 18 calls, 9147 tokens in, 4357 tokens out, about $0.007
+    0.50  how can I get better quality rest at night?
+    0.43  what does DOMS mean?
+    0.20  define RHR
+    0.20  what is TDEE?
+    0.92  a gentle knee-friendly workout to start with
+    0.78  high-intensity interval plan for an experienced athlete
+    0.50  how much water should I drink each day?
+    0.44  snack ideas that are safe with a peanut allergy
+    0.71  simple ways to handle stress day to day
+
+hybrid: contextual relevancy 0.55, recall@2 100%
+    judge: 18 calls, 9206 tokens in, 4349 tokens out, about $0.007
+    0.33  how can I get better quality rest at night?
+    0.38  what does DOMS mean?
+    0.20  define RHR
+    0.20  what is TDEE?
+    0.91  a gentle knee-friendly workout to start with
+    0.88  high-intensity interval plan for an experienced athlete
+    0.83  how much water should I drink each day?
+    0.36  snack ideas that are safe with a peanut allergy
+    0.86  simple ways to handle stress day to day
+
+rerank: contextual relevancy 0.59, recall@2 100%
+    judge: 18 calls, 9032 tokens in, 4310 tokens out, about $0.007
+    1.00  how can I get better quality rest at night?
+    0.50  what does DOMS mean?
+    0.20  define RHR
+    0.14  what is TDEE?
+    0.92  a gentle knee-friendly workout to start with
+    1.00  high-intensity interval plan for an experienced athlete
+    0.36  how much water should I drink each day?
+    0.40  snack ideas that are safe with a peanut allergy
+    0.77  simple ways to handle stress day to day
+
+========================================================================
+dense only, 1 passage (k = 1)
+========================================================================
+
+dense: contextual relevancy 0.91, recall@1 100%
+    judge: 9 calls, 4854 tokens in, 1542 tokens out, about $0.003
+    1.00  how can I get better quality rest at night?
+    1.00  what does DOMS mean?
+    1.00  define RHR
+    1.00  what is TDEE?
+    0.80  a gentle knee-friendly workout to start with
+    1.00  high-intensity interval plan for an experienced athlete
+    1.00  how much water should I drink each day?
+    0.67  snack ideas that are safe with a peanut allergy
+    0.75  simple ways to handle stress day to day
+
+========================================================================
+dense only, 3 passages (k = 3)
+========================================================================
+
+dense: contextual relevancy 0.44, recall@3 100%
+    judge: 27 calls, 13434 tokens in, 7068 tokens out, about $0.012
+    0.77  how can I get better quality rest at night?
+    0.25  what does DOMS mean?
+    0.11  define RHR
+    0.10  what is TDEE?
+    0.69  a gentle knee-friendly workout to start with
+    0.62  high-intensity interval plan for an experienced athlete
+    0.31  how much water should I drink each day?
+    0.25  snack ideas that are safe with a peanut allergy
+    0.82  simple ways to handle stress day to day

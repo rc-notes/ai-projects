@@ -69,7 +69,14 @@ def recall_at_k(retriever, cases: list[EvalCase], k: int = 5) -> float:
         ``.source`` is in ``case.relevant_sources``. Count the hits, divide by
         the number of scored cases. This is Session 8 Task 5's ``recall_at_k``.
     """
-    raise NotImplementedError("evaluate.py: implement recall_at_k (Task 5)")
+    scored = [c for c in cases if not c.red_flag]
+    if not scored:
+        return 0.0
+    hits = sum(
+        any(hit.source in case.relevant_sources for hit in retriever(case.query, k))
+        for case in scored
+    )
+    return hits / len(scored)
 
 
 def contextual_relevancy(retriever, cases: list[EvalCase], judge: str, k: int = 5) -> float:
@@ -94,4 +101,21 @@ def contextual_relevancy(retriever, cases: list[EvalCase], judge: str, k: int = 
         ``ContextualRelevancyMetric(model=judge, async_mode=False).measure(tc)``;
         average ``.score``. See Session 8 Task 5 and Session 7's metrics.
     """
-    raise NotImplementedError("evaluate.py: implement contextual_relevancy (Task 5 / S7)")
+    from deepeval.metrics import ContextualRelevancyMetric
+    from deepeval.test_case import LLMTestCase
+
+    scored = [c for c in cases if not c.red_flag]
+    if not scored:
+        return 0.0
+    # include_reason=False skips one judge call per case: only the score is used.
+    metric = ContextualRelevancyMetric(model=judge, async_mode=False, include_reason=False)
+    total = 0.0
+    for case in scored:
+        test_case = LLMTestCase(
+            input=case.query,
+            actual_output="(retrieval only)",
+            retrieval_context=[hit.text for hit in retriever(case.query, k)],
+        )
+        metric.measure(test_case, _show_indicator=False)
+        total += metric.score
+    return total / len(scored)

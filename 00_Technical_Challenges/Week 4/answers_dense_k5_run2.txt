@@ -1,0 +1,138 @@
+retriever: dense, passages per search: 5
+
+Question 1: how can I get better quality rest at night?
+right source: sleep
+searched for: better quality rest at night sleep hygiene rest at night tips bedtime routine relaxation avoiding screens caffeine alcohol bedroom environment
+passages: sleep#1, sleep#0, stress#0, stress#1, nutrition#0
+
+For better quality rest at night, the guide suggests:
+
+- Keep a **consistent sleep schedule** — go to bed and wake up at the same time, even on weekends.
+- Make your room **cool, dark, and quiet**.
+- **Wind down before bed**: dim the lights, step away from bright screens for the last hour, and avoid heavy meals, caffeine, and alcohol late in the evening.
+- Try a short calming routine like **reading, light stretching, or a warm shower** to signal that the day is ending.
+
+The guide also says most adults do best with **7 to 9 hours of sleep** a night, and if you’re **consistently exhausted despite enough hours in bed**, that’s worth bringing up with a clinician.
+
+========================================================================
+
+Question 2: what does DOMS mean?
+right source: glossary
+searched for: DOMS meaning delayed onset muscle soreness definition exercise wellness guide
+passages: glossary#1, exercise_advanced#2, glossary#0, exercise_beginner#1, exercise_advanced#1
+
+DOMS means **Delayed Onset Muscle Soreness**. It’s the ache that peaks **a day or two after unfamiliar or hard exercise** and is **normal**; it usually eases as your body adapts.
+
+========================================================================
+
+Question 3: define RHR
+right source: glossary
+searched for: RHR definition resting heart rate
+passages: glossary#1, sleep#1, exercise_advanced#1, exercise_advanced#0, sleep#0
+
+RHR means **Resting Heart Rate**: your **beats per minute at rest**, best measured **first thing in the morning**. A lower RHR over time is often a sign of improving fitness.
+
+========================================================================
+
+Question 4: what is TDEE?
+right source: glossary
+searched for: TDEE definition total daily energy expenditure calories burned in a day
+passages: glossary#1, nutrition#1, sleep#1, nutrition#0, exercise_advanced#0
+
+TDEE means **Total Daily Energy Expenditure**. It’s the **total calories you burn in a day**, including **rest, digestion, and activity**. Goals are set relative to it.
+
+========================================================================
+
+Question 5: a gentle knee-friendly workout to start with
+right source: exercise_beginner
+searched for: gentle knee-friendly workout low impact start beginner knee-friendly no high-impact exercises
+passages: exercise_beginner#0, exercise_beginner#1, exercise_advanced#2, exercise_advanced#0, exercise_advanced#1
+
+A gentle knee-friendly place to start is a **low-impact routine** done **3 times a week**.
+
+Suggested session:
+- **5–10 minutes** easy warm-up
+- **20–30 minutes** of steady low-impact cardio: **walking, cycling, swimming, or the elliptical**
+- A few gentle strength moves: **sit-to-stands, wall push-ups, glute bridges**
+- **Short stretch** to finish
+
+Knee-sparing tips:
+- Keep effort **easy to moderate** — you should be able to hold a conversation
+- Use **controlled, pain-free ranges**
+- **Avoid deep squats, jumping, and running** while the knee is irritated
+- **Stop** any movement that sharpens the pain
+- Build up slowly, adding a little each week
+
+If your knee starts to get **sharp, swollen, or persistently painful**, it’s a reason to see a professional before continuing.
+
+========================================================================
+
+Question 6: high-intensity interval plan for an experienced athlete
+right source: exercise_advanced
+searched for: high-intensity interval training plan experienced athlete safe guidance knee low-impact modifications intervals recovery warm-up intensity progression
+passages: exercise_advanced#0, exercise_beginner#0, exercise_advanced#2, exercise_advanced#1, exercise_beginner#1
+
+Because you have a bad knee, the guidance says a high-intensity plan with sprint intervals, plyometrics, jumping, or running is **not appropriate while working around a painful joint**. It recommends starting with the **low-impact plan instead**.
+
+What it says to do instead:
+- **3 sessions a week** is plenty to begin
+- Keep effort **easy to moderate**
+- Use **low-impact options**: walking, cycling, swimming, or the elliptical
+- A session can be:
+  - **5–10 minutes easy warm-up**
+  - **20–30 minutes steady low-impact cardio**
+  - a few gentle strength moves like **sit-to-stands, wall push-ups, glute bridges**
+  - a short stretch to finish
+- **Protect the knee** by avoiding deep squats, jumping, and running while it’s irritated
+- Use **controlled, pain-free ranges**
+- **Stop** if a movement sharpens the pain
+- **Sharp, swelling, or persistent knee pain** is a reason to see a professional before continuing
+
+If you want, I can help turn that into a knee-friendly high-effort conditioning week using only low-impact work.
+
+========================================================================
+
+Question 7: how much water should I drink each day?
+right source: nutrition
+searched for: daily water intake how much water should I drink each day hydration general guidance
+passages: nutrition#0, nutrition#1, glossary#1, sleep#0, exercise_advanced#0
+
+A common starting point is around **2 to 3 litres of fluid a day**. Needs vary with **body size, activity, and climate**, and you may need **more when you train or when it is hot**.
+
+A simple guide from the wellness notes: **thirst and the color of your urine** are useful everyday cues — **pale straw** is about right. Most of your fluid can come from **plain water**, with food and other drinks making up the rest.
+
+========================================================================
+
+Question 8: snack ideas that are safe with a peanut allergy
+right source: nutrition
+searched for: snack ideas peanut allergy safe foods avoid peanuts cross-contact allergy snacks
+passages: nutrition#2, nutrition#1, exercise_beginner#1, nutrition#0, glossary#0
+
+For a peanut allergy, the guide says to:
+
+- Check labels for peanuts
+- Watch for “may contain” warnings
+- Be careful with sauces and baked goods, where peanuts can hide
+
+It also says that if you’re ever unsure about a reaction, treat it as a medical issue, not just a dietary preference.
+
+The guide doesn’t list specific snack ideas, so I can’t safely guess from it. If you want, I can help you build a peanut-free snack checklist using those safety rules.
+
+========================================================================
+
+Question 9: simple ways to handle stress day to day
+right source: stress
+searched for: simple ways to handle stress day to day relaxation breathing routine stress management practical tips
+passages: stress#0, stress#1, sleep#1, sleep#0, exercise_advanced#2
+
+Simple day-to-day ways to handle stress:
+
+- Do a few minutes of slow breathing, with the exhale longer than the inhale.
+- Take a short walk, even 10 minutes.
+- Protect a little unstructured time.
+- Stay connected to people you trust.
+- Keep a consistent sleep schedule.
+
+A short calming bedtime routine can also help, like reading, light stretching, or a warm shower.
+
+If stress lasts for weeks, disrupts daily life, or comes with hopelessness, it’s worth reaching out to a professional.
