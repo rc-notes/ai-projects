@@ -1,0 +1,7 @@
+data/memory.sqlite3
+data/index_cache.json
+evals/results/*.tmp
+.venv/
+__pycache__/
+.env
+evals/results/*.sqlite3

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Coach Assistant</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --ink: #1d232b; --muted: #5b6573; --line: #dde2e8; --accent: #1f6feb; --warn: #b42318; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11151a; --card: #1a2028; --ink: #e6eaef; --muted: #9aa6b4; --line: #2c3541; --accent: #5b9cff; --warn: #ff7b72; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  label { font-size: .85rem; color: var(--muted); display: block; margin-bottom: 4px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+  input, textarea, button { font: inherit; color: inherit; }
+  input, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  textarea { min-height: 84px; resize: vertical; }
+  button { padding: 8px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+  button.plain { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  button:disabled { opacity: .6; cursor: default; }
+  .grow { flex: 1 1 180px; }
+  #facts { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+  .msg { white-space: pre-wrap; }
+  .you { color: var(--muted); font-size: .9rem; margin-bottom: 6px; }
+  .escalate { border-color: var(--warn); }
+  details { margin-top: 8px; color: var(--muted); font-size: .85rem; }
+  .err { color: var(--warn); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gym Coach Assistant</h1>
+  <p class="sub">Drafts replies to members' questions from the gym's wellness guide and MedlinePlus. Review every draft before you send it.</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <label for="member">Member id</label>
+        <input id="member" value="sam" autocomplete="off">
+      </div>
+      <button class="plain" id="newThread" type="button">New conversation</button>
+    </div>
+    <label style="margin-top:10px">Saved about this member</label>
+    <ul id="facts"><li>loading...</li></ul>
+  </div>
+
+  <div class="card">
+    <label for="message">Member's question, or a note about the member</label>
+    <textarea id="message" placeholder="Sam asks: what should I eat after a morning workout?"></textarea>
+    <div class="row" style="margin-top:8px"><button id="send" type="button">Draft reply</button><span id="status" class="sub"></span></div>
+  </div>
+
+  <div id="log"></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let thread = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  const memberId = () => $("member").value.trim().toLowerCase();
+
+  async function loadFacts() {
+    const id = memberId();
+    if (!/^[a-z0-9_-]{1,40}$/.test(id)) { $("facts").innerHTML = "<li>member id: lowercase letters, digits, - and _</li>"; return; }
+    try {
+      const r = await fetch(`/api/members/${id}/facts`);
+      const data = await r.json();
+      $("facts").innerHTML = data.facts.length ? data.facts.map(f => `<li>${escapeHtml(f)}</li>`).join("") : "<li>nothing yet</li>";
+    } catch { $("facts").innerHTML = "<li>could not load</li>"; }
+  }
+
+  function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+  function addCard(question, reply, tools, seconds, isError) {
+    const card = document.createElement("div");
+    card.className = "card" + (/ESCALATE/.test(reply) ? " escalate" : "");
+    const toolText = (tools || []).map(t => `${t.tool}: ${t.query || t.fact || ""}${t.ids ? " -> " + t.ids.join(", ") : ""}${t.urls ? " -> " + t.urls.join(", ") : ""}`).join("\n") || "no tools";
+    card.innerHTML = `<div class="you">${escapeHtml(question)}</div><div class="msg ${isError ? "err" : ""}">${escapeHtml(reply)}</div>` +
+      (isError ? "" : `<details><summary>How it got there (${(tools || []).length} tool calls, ${seconds}s)</summary><pre class="msg">${escapeHtml(toolText)}</pre></details>`);
+    $("log").prepend(card);
+  }
+
+  async function send() {
+    const message = $("message").value.trim();
+    if (!message) return;
+    $("send").disabled = true; $("status").textContent = "drafting...";
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ member_id: memberId(), thread_id: thread, message }) });
+      const data = await r.json();
+      if (!r.ok) addCard(message, typeof data.detail === "string" ? data.detail : "Request not valid: check the member id and message length.", [], 0, true);
+      else { addCard(message, data.reply, data.tools, data.seconds, false); $("message").value = ""; }
+    } catch { addCard(message, "Could not reach the service.", [], 0, true); }
+    $("send").disabled = false; $("status").textContent = ""; loadFacts();
+  }
+
+  $("send").onclick = send;
+  $("member").onchange = loadFacts;
+  $("newThread").onclick = () => { thread = crypto.randomUUID().replace(/-/g, "").slice(0, 16); $("log").innerHTML = ""; };
+  loadFacts();
+</script>
+</body>
+</html>

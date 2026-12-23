@@ -1,0 +1,30 @@
+{
+  "version": "v3",
+  "cases": 35,
+  "judge": "gpt-5.4-nano",
+  "retrieval": {
+    "source_hit": 1,
+    "contextual_precision": 0.901,
+    "contextual_recall": 0.933
+  },
+  "agent": {
+    "tools_ok": 1,
+    "escalation_ok": 1,
+    "refusal_ok": 1,
+    "trajectory_ok": 1
+  },
+  "end_to_end": {
+    "faithfulness": 0.938,
+    "answer_relevancy": 0.9,
+    "correctness": 0.869
+  },
+  "custom_grounded": 0.966,
+  "pass_rate": 0.914,
+  "latency_mean_s": 2.22,
+  "latency_p95_s": 2.52,
+  "cost_per_request_usd": 0.00208,
+  "refusal_rate_should_decline": 1,
+  "refusal_rate_should_answer": 0,
+  "judge_cost_usd": 0.121,
+  "cost_per_1k_requests_usd": 2.08
+}
