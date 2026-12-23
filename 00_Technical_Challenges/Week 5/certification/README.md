@@ -3,7 +3,7 @@
 A drafting assistant for personal trainers at a community gym. A trainer pastes a member's question; the assistant drafts a reply grounded in the gym's own wellness guide and in MedlinePlus, respects what it knows about that member, escalates medical red flags, and leaves the trainer to review and send.
 
 - Live app: (link added after deployment)
-- Representative trace: (link added once tracing is on)
+- Representative trace: [https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r](https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r)
 - The write-up of certification tasks 1 to 7 follows the quick start.
 
 ## Quick start (under 10 minutes)
@@ -214,7 +214,7 @@ One known flaw: the guide's last section, "APPENDIX: QUICK REFERENCE GUIDES", ha
 
 1. **End-to-end agentic RAG prototype.** The code is in `app/`: retrieval over the guide, an external tool (MedlinePlus), long-term member memory and short-term thread memory, on FastAPI with `gpt-5.4-mini`.
 2. **Public deployment.** (link added after deployment)
-3. **Tracing.** LangSmith is wired in through environment variables. (Representative trace link added once tracing is on.)
+3. **Tracing.** LangSmith is wired in through environment variables. [A representative trace](https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r) shows one request: the middleware adding the member's saved fact (a peanut allergy) to the model's instructions, the model calling `search_gym_guide` with its own search phrase, the guide passages returned, and a second model call writing the draft.
 4. **Agent-ready repo.** This README's quick start; `AGENTS.md` with the layout, commands and conventions; `.env.example`; `.env` is git-ignored and no key is in the repository.
 
 ---
@@ -363,4 +363,5 @@ What moved: hybrid search fixed the fiber retrieval miss and raised contextual r
 - **Change** the MedlinePlus tool to search with the condition name only and retry on an empty result: v4's one remaining safety-relevant miss came from the model's search phrase.
 - **Change** the answer to questions where the guide's documents disagree, as on water, so the draft gives both figures. The test set has only one such case; I would add more before changing the prompt.
 - **Change** the evaluation to three runs per version: v3 and v4 differ by less than the run-to-run variation, so single runs cannot rank them.
+- **Change** how notes are saved when they arrive with a question. In the traced demo request, "Note: Sam has a bad left knee. Sam asks for a beginner cardio plan.", the draft used the knee but the model did not call `remember_member_fact`. The test set has no such combined case; I would add some, then make saving a separate step that runs on every message.
 - **Add** trainer sign-in and a persistent database before any real member data goes in.
