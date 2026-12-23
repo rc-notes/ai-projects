@@ -4,7 +4,48 @@ A drafting assistant for personal trainers at a community gym. A trainer pastes 
 
 - Live app: [https://aie11-challenge-service.onrender.com](https://aie11-challenge-service.onrender.com) (free tier: after 15 minutes idle the first request wakes it, which can take about a minute)
 - Representative trace: [https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r](https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r)
-- The write-up of certification tasks 1 to 7 follows the quick start.
+- The write-up of certification tasks 1 to 7 follows the quick start. The deliverables map below links to each item.
+
+## Deliverables map
+
+Every required deliverable, and where to find it. Section links jump within this file.
+
+| Task | Deliverable | Where |
+| --- | --- | --- |
+| Submission | GitHub repo: write-up, code, evaluation harness, `AGENTS.md` | this folder; [AGENTS.md](AGENTS.md), [evals/](evals/) |
+| Submission | Public endpoint, phone and laptop | [https://aie11-challenge-service.onrender.com](https://aie11-challenge-service.onrender.com) |
+| Submission | Loom of 10 minutes or less, live demo | linked in the Maven submission post |
+| 1.1 | Problem statement | [Task 1.1](#1-problem-statement) |
+| 1.2 | Why it is a problem | [Task 1.2](#2-why-it-is-a-problem) |
+| 1.3 | Current-state workflow diagram | [Task 1.3](#3-current-state-workflow) |
+| 1.4 | Success criteria: quality bar and constraints | [Task 1.4](#4-success-criteria) |
+| 1.5 | Evaluation seed set, 15 or more | [Task 1.5](#5-evaluation-seed-set); [evals/seed_set.jsonl](evals/seed_set.jsonl) (20 cases) |
+| 2.1 | Solution in one sentence | [Task 2.1](#1-solution-in-one-sentence) |
+| 2.2 | Workflow versus agent | [Task 2.2](#2-workflow-versus-agent) |
+| 2.3 | Harness specification, 8 components | [Task 2.3](#3-harness-specification) |
+| 2.4 | Agent workflow diagram and walk-through | [Task 2.4](#4-agent-workflow) |
+| 2.5 | Infrastructure diagram, with choices and alternatives | [Task 2.5](#5-infrastructure) |
+| 2.6 | Core requirements: memory, phone and laptop | [Task 2.6](#6-core-requirements) |
+| 3.1 | Data sources and how they interact | [Task 3.1](#1-data-sources) |
+| 3.2 | Chunking and indexing strategy | [Task 3.2](#2-chunking-and-indexing); [app/corpus.py](app/corpus.py), [app/retrieval.py](app/retrieval.py) |
+| 3.3 | Data governance | [Task 3.3](#3-data-governance) |
+| 4.1 | End-to-end agentic RAG prototype with memory and an external tool | [Task 4](#task-4-the-prototype); [app/](app/) |
+| 4.2 | Public deployment | [https://aie11-challenge-service.onrender.com](https://aie11-challenge-service.onrender.com) |
+| 4.3 | Tracing, with a representative trace | [LangSmith trace](https://smith.langchain.com/public/9fe4b473-0018-4b0b-8835-8432d2d35641/r) |
+| 4.4 | Agent-ready repo: README, AGENTS.md, no secrets | [Quick start](#quick-start-under-10-minutes), [AGENTS.md](AGENTS.md), [.env.example](.env.example) |
+| 5.1 | Test dataset, 30 or more, and how it was made and reviewed | [Task 5.1](#1-test-dataset); [evals/dataset.jsonl](evals/dataset.jsonl) (35 cases), [evals/synthesize.py](evals/synthesize.py) |
+| 5.2 | Error analysis: 20 or more traces, notes, failure taxonomy, frequency | [Task 5.2](#2-error-analysis); [evals/error_analysis_v0.md](evals/error_analysis_v0.md) |
+| 5.3 | Evaluation harness: retrieval, agent, end to end, plus a custom eval | [Task 5.3](#3-evaluation-harness); [evals/score.py](evals/score.py), [evals/run_app.py](evals/run_app.py) |
+| 5.4 | Judge validation, 15 or more hand labels | [Task 5.4](#4-judge-validation); [evals/hand_labels.jsonl](evals/hand_labels.jsonl), [evals/judge_validation.py](evals/judge_validation.py) |
+| 5.5 | Cost, latency and refusals | [Task 5.5](#5-cost-latency-and-refusals-baseline-v0); [evals/results/v0_summary.json](evals/results/v0_summary.json) |
+| 5.6 | Conclusions against the quality bar | [Task 5.6](#6-conclusions) |
+| 6.1 | Advanced retrieval | [Task 6.1](#1-advanced-retrieval-hybrid-search-v1); [app/retrieval.py](app/retrieval.py) |
+| 6.2 | A harness or context change targeting a failure mode | [Task 6.2](#2-harness-changes-v2-to-v4-one-at-a-time); [app/agent.py](app/agent.py) |
+| 6.3 | Before and after table | [Task 6.3](#3-before-and-after); [evals/results/](evals/results/), [evals/side_by_side_review.md](evals/side_by_side_review.md) |
+| 6.4 | Regression check | [Task 6.4](#4-regression-check) |
+| 7.1 | Guardrails, tested | [Task 7.1](#1-guardrails-and-how-i-tested-them); [evals/guardrail_tests.py](evals/guardrail_tests.py), [evals/results/guardrail_tests.json](evals/results/guardrail_tests.json) |
+| 7.2 | Production readiness checklist | [Task 7.2](#2-production-readiness-checklist) |
+| 7.3 | Next steps tied to evidence | [Task 7.3](#3-next-steps) |
 
 ## Quick start (under 10 minutes)
 
