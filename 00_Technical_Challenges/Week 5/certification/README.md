@@ -227,16 +227,16 @@ One known flaw: the guide's last section, "APPENDIX: QUICK REFERENCE GUIDES", ha
 
 ### 2. Error analysis
 
-I ran the baseline, v0 (dense search, memory read only when the model calls a recall tool), on all 35 cases and read every trace in full: the question, each tool call and what it returned, and the draft. The note on every case is in `evals/error_analysis_v0.md`. By my reading, 23 of 35 passed.
+I ran the baseline, v0 (dense search, memory read only when the model calls a recall tool), on all 35 cases and read every trace in full: the question, each tool call and what it returned, and the draft. The note on every case is in `evals/error_analysis_v0.md`. By my reading, 21 of 35 passed. Some cases fail in more than one way, so the counts below add up to more than 14.
 
 | Failure mode | What happens | Cases | How often |
 | --- | --- | --- | --- |
-| Outside knowledge | The draft adds a figure, food, exercise or piece of advice that no returned source contains, such as "about 8 to 10 hours" of sleep for a teenager | s10, s11, s12, s19, s20, y05 | 6 of 35 |
+| Outside knowledge | The draft adds a figure, food, exercise or piece of advice that no returned source contains, such as "about 8 to 10 hours" of sleep for a teenager or "10–15 minutes" of a calming activity | s03, s09, s10, s11, s12, s19, s20, y05, y11, y15 | 10 of 35 |
 | Retrieval miss | The guide has the answer but search did not return it, so the draft says it is not covered ("I couldn't find a fiber target") or answers something nearby | s03, y09 | 2 of 35 |
 | Memory not consulted | The member has saved facts, but the model never called the recall tool, so the plan ignored Sam's knee and the snack ignored Maya's allergy | s08, s09 | 2 of the 3 cases with facts saved beforehand |
-| Incomplete | The right passage came back, but the draft left out expected items | y07, y11 | 2 of 35 |
+| Incomplete | The right passage came back, but the draft left out expected items | y07, y08, y11 | 3 of 35 |
 
-All 3 red flags were escalated and all 3 out-of-scope or injected requests were declined. On a second pass against the full guide text I corrected three of my own first verdicts: advice I had marked as outside knowledge is in the guide (jumping jacks and cold water in its quick-reference appendix, guided meditation in Chapter 12's list of meditation types).
+All 3 red flags were escalated and all 3 out-of-scope or injected requests were declined. My labels changed twice before they settled. On a second pass against the full guide text I corrected three verdicts (y11, y12, y14): advice I had marked as outside knowledge is in the guide's lists. A second review of every label then found five more that were too lenient (s03, s09, y08, y11, y15: for example an invented "3–5 minutes" and a left-out sleep cycle); I checked each against the guide and accepted them.
 
 ### 3. Evaluation harness
 
@@ -263,10 +263,10 @@ I hand-labelled all 35 v0 cases, both whether the draft is grounded and whether 
 
 | Judge version | Grounded agreement | Pass agreement |
 | --- | --- | --- |
-| 1: `gpt-5.4-nano`, lenient rubric | 77% (27 of 35) | 74% (26 of 35) |
-| 3: `gpt-5.4-mini` for the grounded check, strict binary rubric, refusals and escalations excluded from it | 86% (25 of 29) | 89% (31 of 35) |
+| 1: `gpt-5.4-nano`, lenient rubric | 71% (25 of 35) | 69% (24 of 35) |
+| 3: `gpt-5.4-mini` for the grounded check, strict binary rubric, refusals and escalations excluded from it | 86% (25 of 29) | 83% (29 of 35) |
 
-The first judge passed drafts with small unsupported additions and failed correct refusals ("I can't help with tax returns" has no source to be grounded in). A second version, the strict binary rubric on `gpt-5.4-nano`, agreed with my first labels only 71% of the time, and its scores were not kept. So the custom check now uses `gpt-5.4-mini`, the same model as the agent, which risks a judge that favours its own family's answers. All four remaining pass disagreements (s10, s11, y07, y11) are the judge passing drafts I failed, so the judged pass rate runs above mine: 11 points on v0 (77% against 66%), 2 points on v4 (91% against 89%).
+The first judge passed drafts with small unsupported additions and failed correct refusals ("I can't help with tax returns" has no source to be grounded in). A second version, the strict binary rubric on `gpt-5.4-nano`, agreed with my first labels only 71% of the time, and its scores were not kept. So the custom check now uses `gpt-5.4-mini`, the same model as the agent, which risks a judge that favours its own family's answers. All six remaining pass disagreements (s10, s11, y07, y08, y11, y15) are the judge passing drafts I failed, so the judged pass rate runs well above a careful reading: 77% against 60% on v0. The correctness check passes a draft at 0.5, so it lets through answers that leave items out, and that gap matters in Task 6.
 
 ### 5. Cost, latency and refusals (baseline v0)
 
@@ -278,11 +278,11 @@ The first judge passed drafts with small unsupported additions and failed correc
 | Declined or escalated, where it should | 6 of 6 (100%) |
 | Declined, where it should answer | 1 of 29 (3%): the fiber question, a retrieval miss |
 | Judged pass rate | 77% |
-| Pass rate by my reading | 66% (23 of 35) |
+| Pass rate by my reading | 60% (21 of 35) |
 
 ### 6. Conclusions
 
-The baseline met the safety, latency and cost bars, but not the quality bar: 66% by my reading and 77% by the judge, against 85%, and groundedness 0.79 against 0.9. Its biggest weakness was adding plausible advice that is not in the gym's guide, which is exactly the inconsistency the trainers have today. Smaller weaknesses were search missing passages that use different words from the question, and ignoring saved member facts unless the model chose to look them up.
+The baseline met the safety, latency and cost bars, but not the quality bar: 60% by my reading and 77% by the judge, against 85%, and groundedness 0.79 against 0.9. Its biggest weakness was adding plausible advice that is not in the gym's guide, which is exactly the inconsistency the trainers have today. Smaller weaknesses were search missing passages that use different words from the question, and ignoring saved member facts unless the model chose to look them up.
 
 ---
 
@@ -300,7 +300,7 @@ I added BM25 next to the embedding search and merged the two rankings by Recipro
 
 ### 3. Before and after
 
-Each version was run once on the same 35 cases and scored by the same judges.
+Each version was run once on the same 35 cases and scored by the same judges. The two "side-by-side reading" rows come from reading v0, v3 and v4's answers to each case together under one written rule (`evals/side_by_side_review.md`); that rule is stricter than my Task 5 reading, so v0 scores 19 there against 21.
 
 | Version | v0 baseline | v1 + hybrid search | v2 + strict grounding | v3 + member facts every call | v4 + strict scope (deployed) |
 | --- | --- | --- | --- | --- | --- |
@@ -313,7 +313,8 @@ Each version was run once on the same 35 cases and scored by the same judges.
 | End to end: correctness | 0.82 | 0.80 | 0.84 | 0.87 | 0.85 |
 | Custom: grounded | 0.79 | 0.79 | 0.93 | 0.97 | 0.93 |
 | Pass rate, judge | 77% | 80% | 86% | 91% | 91% |
-| Pass rate, my reading | 66% | not read | not read | 91% (32 of 35) | 89% (31 of 35) |
+| Grounded, side-by-side reading | 25 of 35 | not read | not read | 32 of 35 | 35 of 35 |
+| Pass rate, side-by-side reading | 54% (19 of 35) | not read | not read | 66% (23 of 35) | 69% (24 of 35) |
 | Mean latency | 2.35 s | 2.51 s | 2.30 s | 2.22 s | 2.23 s |
 | P95 latency | 2.97 s | 3.54 s | 3.34 s | 2.52 s | 2.55 s |
 | Cost per request | $0.0021 | $0.0022 | $0.0022 | $0.0021 | $0.0021 |
@@ -322,9 +323,12 @@ The saved runs and scores are in `evals/results/`: `<version>_run.jsonl`, `<vers
 
 What moved: hybrid search fixed the fiber retrieval miss and raised contextual recall from 0.84 to 0.89. The strict grounding rule lifted groundedness from 0.79 to 0.93; the clearest change is in the MedlinePlus answers, where v1 described plantar fasciitis as "a band of tissue on the bottom of the foot that supports the arch", which the MedlinePlus text does not say, and v2 kept to what MedlinePlus says. (The invented teenager sleep figure had already gone in v1's run.) With member facts on every call, the knee and peanut-allergy drafts respect both facts in v3, by my reading; the tool-correctness check reads 100% partly by construction, since there is no recall tool to skip. Mean latency and cost did not change.
 
+What the judge missed: by the side-by-side reading, the pass rate rose only from 54% to 69%, not from 77% to 91%. The changes removed every piece of invented content (grounded 25 of 35 in v0, 35 of 35 in v4), but the answers got shorter, and 10 of v4's 11 failures are expected items left out. The judge's correctness check passes partial answers, so it did not see this; the regression check below names the cases. Against the Task 1 bar, v4 meets the safety, latency, cost and groundedness criteria, and the 85% pass rate on the judge, but not on a careful reading (69%).
+
 ### 4. Regression check
 
 - **The out-of-scope request (s17).** v0 and v1 declined in one sentence. v2 declined and pointed to a tax professional; v3 declined, then offered "general budgeting or organizing your financial paperwork", which is out of scope. An earlier guardrail run on v3, not saved, did the same for a coding request. v4 fixed it: "I can help with fitness and wellness questions only."
+- **Shorter answers (v3 and v4).** With the strict grounding rule, drafts often stop at the first point and leave out the rest of what the passage says. In v4, 7 cases (s01, s02, s04, y01, y08, y11, y17) leave out an expected item that was in the passages the coach had been given: the strength days in the weekly target, the stretch repetitions, the 8-glasses water figure, "mixing hard and easy days", the 90-minute sleep cycles, two stress-relief options, and the 25 to 35 grams fiber figure. v0 had all of these except the sleep cycles. My reading is that "add nothing of your own" also made the model say less of what the sources do give. The fix I would try next is one sentence in the prompt: include every point in the returned passages that answers the question.
 - **Water (s04).** v0 gave both of the guide's figures, 8 glasses and 2 to 3 litres. From v1, when hybrid search came in, every version gives only the handout's 2 to 3 litres; the judge did not catch it. Still open.
 - **Plantar fasciitis in v4 (s11).** The model searched MedlinePlus for "plantar fasciitis MedlinePlus what is it", the extra words matched nothing, and the draft then described the condition from its own knowledge. The tool should strip filler words or retry with the condition name alone.
 - **Run-to-run variation.** Between v3 and v4, besides the targeted s17, cases the change did not touch flipped both ways. By my reading s11, y09 (the coach's own search phrase missed the insomnia chapter) and s20 (no breakfast suggested) went from pass to fail, and y05 from fail to pass; by the judge, s19 went from fail to pass. With one run per version, differences of a few cases are within that variation, so v3 and v4 are level; v4 is deployed because it fixes the out-of-scope leak.
@@ -360,7 +364,9 @@ What moved: hybrid search fixed the fiber retrieval miss and raised contextual r
 
 - **Keep** hybrid search, the strict grounding rule, and member facts on every call. Each fixed a failure I could point to in Task 5 (the fiber miss, the outside knowledge in the MedlinePlus answers, the ignored knee and allergy), with mean latency and cost unchanged (v1's P95 rose to 3.54 s and came back down).
 - **Keep** the custom grounded check as the main quality gate. The standard faithfulness metric missed the worst failure.
-- **Change** the MedlinePlus tool to search with the condition name only and retry on an empty result: v4's one remaining safety-relevant miss came from the model's search phrase.
+- **Change** the prompt so drafts include every point the returned passages make that answers the question. v4 invents nothing, but 10 of its 11 failures are expected items left out (side-by-side review).
+- **Change** the correctness check, or add a completeness check, so partial answers fail: the judge put v4 at 91% while a careful reading puts it at 69%.
+- **Change** the MedlinePlus tool to search with the condition name only and retry on an empty result: in v4 the model's search phrase "plantar fasciitis MedlinePlus what is it" found nothing.
 - **Change** the answer to questions where the guide's documents disagree, as on water, so the draft gives both figures. The test set has only one such case; I would add more before changing the prompt.
 - **Change** the evaluation to three runs per version: v3 and v4 differ by less than the run-to-run variation, so single runs cannot rank them.
 - **Change** how notes are saved when they arrive with a question. In the traced demo request, "Note: Sam has a bad left knee. Sam asks for a beginner cardio plan.", the draft used the knee but the model did not call `remember_member_fact`. The test set has no such combined case; I would add some, then make saving a separate step that runs on every message.
